@@ -5,10 +5,14 @@ One Reel per day, posted automatically via the Windsor.ai for Social Media conne
 (Instagram account id `17841476311300072`, action `create_video_post`).
 Sister account of @cleaneverycorner (same pipeline, different brand).
 
-## Weekly mix
-Roughly 3 formula + 2 shortcut/productivity + 1 data-cleaning + 1 visual (formatting, charts, checkboxes) per week.
+## Weekly mix (updated 2026-11-28 after the account analysis)
+7 Reels + 2 carousels per week. Reels: at least 3 visual/shortcut topics, 1–2 data-cleaning, 2–3 formula topics of which
+**at most 1 is pure syntax**; every other formula topic is framed as a "common mistake" / broken result → fix, or has a
+real-life use (deadline, bonus, running total). Why: views barely change by topic (100–150), retention does: visual 3.2 s,
+shortcut 2.8 s, formula 2.3 s average watch; pure-syntax topics (SORT, TEXTJOIN, TRIM) sat at 1.6–1.8 s.
+Carousels: Wed and Sat, as an extra post on top of that day's Reel (see "Carousels").
 The plan lives in `content/calendar.csv`; every post is logged in `content/posted.csv`.
-When the calendar runs out, add the next 4 weeks of topics (same mix, no repeats of `posted.csv`) and commit them.
+When the calendar runs out, add the next 2–4 weeks of topics (same mix, no repeats of `posted.csv`) and commit them.
 
 ## Posting times (US Eastern, from the setup guide; adjust after 2 weeks of Insights)
 Mon ~14:30 · Tue–Thu ~13:00 · Fri–Sat ~12:30 · Sun ~17:00
@@ -53,6 +57,11 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
   Chat messages: max 9 words each, no real names or companies.
 - After the hook the Reel continues on the usual navy scenes (`background()`), unchanged.
 - Cover (`thumb_offset`) = a hook frame where the sticker/question and the result are both visible (≈ 2000 ms).
+- Which format for which topic (first signal, 2026-11-28: `cold_open` 321 views / 80.8% skip / 4 saves, `quiz_open` 71.8% skip /
+  5.8 s watch but only 49 views; one Reel each, so not a verdict): visual, shortcut and data-cleaning → `cold_open`;
+  "common mistake" → `quiz_open`; formula with a real-life use → `chat_open`. **No verdict before 3 Reels per format.**
+- `quiz_open` Reels: reveal the answer in the hook as usual, but end the video with the question again
+  ("Did you pick A or B?") so the comment prompt is on screen, not only in the caption.
 - Log it: `content/posted.csv` has an `opening` column; write the format used for every post. The weekly review compares
   skip rate and watch time by `opening` against the `headline` baseline and keeps the winner.
 
@@ -98,8 +107,25 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
   "Stop..." every day). Then at most 3 short lines with the formula(s)/keys and what they do, one line on where it works,
   a comment question ("Which do you use: X or Y? 👇" / "What should I cover next? 👇"), then
   "Save this for your next spreadsheet 📌 Follow @cellbycell1 for a daily Excel & Google Sheets trick."
+- Comment prompt (0 comments on the first 25 posts, so the caption question alone does not work): the either/or question
+  must be on screen in the outro (`outro(question=...)`), identical in the caption, and posted as the account's own first
+  comment right after publishing (see "Publishing" step 5). Keep it answerable in one word ("A or B?", "Excel or Sheets?").
 - Exactly 5 hashtags total: `#cellbycell1` + 4 topic tags (base: #exceltips #googlesheets, plus 2 specific like
   #xlookup #spreadsheettips). Never more than 5 (Instagram limit).
+
+## Carousels (from 2026-12-02: Wed + Sat, extra post next to the Reel)
+Why: saves are the account's strongest signal and carousels are built to be saved; Instagram also reports follows and
+profile visits per carousel (`media_follows`, `media_profile_visits`), which it does not for Reels.
+- A carousel row in `content/calendar.csv` has category `carousel` and opening `carousel`, on the same date as a Reel row.
+  Publish the Reel first, then the carousel in the same run.
+- Content: a cheat sheet that recaps 4–6 tips from Reels already in `content/posted.csv` (already verified), one tip per
+  slide. New facts follow the accuracy rules like any Reel.
+- Spec: 1080x1350 (4:5) JPEG, 6–8 slides: cover (kicker pill + 2–3 line title + "Swipe") → one tip per slide → last slide
+  (question + "Save this" + follow). Same brand colors and fonts; slide text ≥ 36 px; no logos, no emoji drawn.
+- Build with `lib/carousel.py` (`cover`, `tip`, `last`, `save`); worked example: `tools/carousel_demo.py`
+  (`python3 tools/carousel_demo.py <dir>` → slides + `contact.jpg`). Each carousel gets `carousels/YYYY-MM-DD-<slug>/`
+  with `render.py`, `01.jpg` … and `caption.txt`.
+- Caption: same rules as Reels (hook line, the tips as a short list, question, save/follow line, exactly 5 hashtags).
 
 ## Publishing
 1. Commit the final mp4 to `reels/YYYY-MM-DD-<slug>/<slug>.mp4` (+ `cover.jpg`, `caption.txt`) on `main` and push.
@@ -107,3 +133,9 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
 3. Windsor `execute_action` → connector `instagram`, action `create_video_post`, account `17841476311300072`,
    params `video_url`, `caption`, `thumb_offset`, `share_to_feed: true`.
 4. Append the post to `content/posted.csv` (date, category, slug, media_id, video_url, opening) and push.
+5. First comment: Windsor `execute_action` → action `create_comment`, params `media_id` (from step 3) and `message` = the
+   caption's question plus one line of extra value (e.g. "A or B? 👇 On a Mac it's Cmd instead of Ctrl."). No promises the
+   pipeline cannot keep (no "I'll reply", no "DM me"). One comment per post, never more. (Pinning is not possible through the connector; the owner can pin it in the app.)
+6. Carousel days: commit the slides to `carousels/YYYY-MM-DD-<slug>/` on `main`, check the raw URLs return HTTP 200, then
+   Windsor action `create_carousel_post` with `image_urls` (slide order) and `caption`; post the first comment as in step 5
+   and log it in `content/posted.csv` with category `carousel`, opening `carousel` and the first slide's URL as `video_url`.

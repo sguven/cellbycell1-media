@@ -59,3 +59,35 @@ drop one that is worse than `headline`, and fill the next week's `opening` colum
    `lib/hooks.py` from the matching example in `tools/hook_demo.py`. No amber headline card during the test (owner's request, 2026-11-26).
 2. One short text block in the first second (max 6 words), sheet covers at least half the screen, motion from frame 0; hook scene 2.2–2.6 s.
 3. Topic mix and length stay as in the 2026-11-22 rules (15–18 s, max 1 pure-syntax formula per week); write the `opening` used into `content/posted.csv`.
+
+
+## 2026-11-28: account analysis and changes (owner approved all recommendations)
+Windsor, 2026-11-28 ~16:50 ET (cache; the last 1–2 days still grow). 30 followers, 25 Reels in 24 days, 3,179 views
+(~93% from non-followers), 30 likes, 19 saves, 4 shares, **0 comments**, 0 profile link taps (no link in the profile).
+`headline` baseline over all 23 Reels (11-05 → 11-26): avg 122 views, 87.8% skip, 2.54 s watch.
+
+| opening | n | views | skip | avg watch | saves |
+|---|---|---|---|---|---|
+| headline | 23 | 122 avg | 87.8% | 2.54 s | 15 total |
+| quiz_open (percent-change, 11-27) | 1 | 49 | 71.8% | 5.83 s | 0 |
+| cold_open (proper-case-names, 11-28, ~4 h old) | 1 | 321 | 80.8% | 3.26 s | 4 |
+
+By category (headline Reels): visual 3.2 s / 84.3% skip · shortcut 2.8 s / 85.9% · cleaning 2.4 s / 90.3% · formula 2.3 s / 88.9%.
+Views stay at 100–150 whatever the topic: Instagram shows each Reel to a small test audience and does not widen it at
+~88% skip. The first 3 seconds are the lever, not the topic. 11-24 (63 views) and 11-27 (49 views) were shown to far
+fewer people than usual; cause unknown.
+
+**Changed today:** weekly mix (max 1 pure-syntax formula, at least 3 visual/shortcut), opening per topic type, comment
+prompt on screen + first comment, 2 carousels per week (`lib/carousel.py`), calendar planned to 2026-12-13.
+**Owner's to-dos (not possible through the connector):** new bio + link, delete/archive the caption-less image post of
+11-06, 10 min/day of real comments on niche accounts, connect YouTube and TikTok in Windsor for cross-posting.
+
+### Önümüzdeki hafta için kurallar
+1. **Hook = the `opening` in today's row of `content/calendar.csv`.** No `headline`. No verdict on a format before it has
+   3 Reels; the next weekly review adds the "By opening" table and a "By format" line (Reel vs carousel: reach, saves,
+   `media_follows`).
+2. **Topic framing:** max 1 pure-syntax formula per week; other formula topics open on a wrong result or a real-life
+   request. 15–18 s, scenes ≤ 2.4 s.
+3. **Comments:** the same one-word-answer question in the outro, the caption and the account's first comment
+   (STYLE.md "Publishing" step 5). `quiz_open` Reels end with "Did you pick A or B?".
+4. **Carousels:** Wed and Sat after the Reel, built from already-posted tips with `lib/carousel.py` (STYLE.md "Carousels").
