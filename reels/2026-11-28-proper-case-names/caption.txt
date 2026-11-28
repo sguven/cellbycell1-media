@@ -1,0 +1,13 @@
+ALL CAPS names in your list? Fix the whole column in one second 👇
+
+✅ =PROPER(A2) → MARIA LOPEZ becomes Maria Lopez
+🔠 =UPPER(A2) and =LOWER(A2) switch everything to caps or lowercase
+⚠️ PROPER turns MCLEOD into Mcleod, so fix Mc/Mac names by hand. Then paste as values: Ctrl+Shift+V in Sheets, Ctrl+Alt+V then V in Excel.
+
+Works in Excel and Google Sheets, same formula.
+
+Formula or retype by hand? Tell me below 👇
+
+Save this for your next spreadsheet 📌 Follow @cellbycell1 for a daily Excel & Google Sheets trick.
+
+#cellbycell1 #exceltips #googlesheets #datacleaning #spreadsheettips
