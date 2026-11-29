@@ -83,6 +83,29 @@ def pick_voice(slug, state_path=STATE):
     return v
 
 
+LENGTH_PATTERN = "LSLSS"                                # owner's request 2026-11-29: mixed short and long Reels
+LENGTHS = {"L": "long", "S": "short"}                   # long = 35-60 s, short = 15-20 s (STYLE.md "Length mix")
+MAX_TOTAL = {"long": 60.0, "short": 22.0}               # pass to fit_scenes(max_total=...)
+MIN_TOTAL = {"long": 35.0, "short": 15.0}
+LENGTH_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content", "length_state.json")
+
+
+def pick_length(slug, state_path=LENGTH_STATE):
+    """"short" or "long" for this Reel, remembered in content/length_state.json (commit it with the Reel). Idempotent
+    per slug. LENGTH_PATTERN has 5 steps and the voice PATTERN 6, so every length meets every voice over time.
+    Log the result in content/posted.csv (column `length`)."""
+    import json
+    state = {"log": []}
+    if os.path.exists(state_path):
+        with open(state_path) as f: state = json.load(f)
+    for e in state["log"]:
+        if e["slug"] == slug: return e["length"]
+    v = LENGTHS[LENGTH_PATTERN[len(state["log"]) % len(LENGTH_PATTERN)]]
+    state["log"].append({"slug": slug, "length": v})
+    with open(state_path, "w") as f: json.dump(state, f, indent=1)
+    return v
+
+
 def say(text, voice=None, speed=None):
     """One spoken line -> mono float array at SR (cached on disk by text/voice/speed)."""
     voice, speed = voice or VOICE, speed or SPEED

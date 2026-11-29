@@ -14,7 +14,7 @@ When the calendar runs out, add the next 4 weeks of topics (same mix, no repeats
 Mon ~14:30 · Tue–Thu ~13:00 · Fri–Sat ~12:30 · Sun ~17:00
 
 ## Video spec
-- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, **35–60 s with voiceover** (owner's request 2026-11-29, replaces the old 15–25 s rule; see "Long format").
+- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, **short (15–20 s) or long (35–60 s), both with voiceover**; which one is decided per Reel by `voice.pick_length` (owner's request 2026-11-29; see "Length mix").
 - Keep text out of the top 250 px and bottom 350 px (Instagram UI).
 - Fonts: Poppins (Bold titles, Medium body); formulas in DejaVu Sans Mono Bold. No emoji drawn in video.
 - Brand colors: navy `#13233F` background with a faint grid, panel navy `#26385A`, amber `#FFB020` accent,
@@ -65,6 +65,25 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
 - Motion from frame 0: punch-in zoom + quick shake on the headline, pop-in pill like "3 PROBLEMS · 1 FIX" or "10 SECONDS".
 - Cover = a hook frame where the headline and the result are fully visible (`thumb_offset` ≈ 2000–2400 ms).
 
+## Length mix: short and long Reels alternate (owner's request, 2026-11-29)
+The owner wants both: sometimes a quick 15–20 s Reel, sometimes a 35–60 s one. Never pick by hand:
+```python
+length = voice.pick_length(f"{DATE}-{SLUG}")      # "short" or "long"; reads/writes content/length_state.json
+SCENES = voice.fit_scenes(SCENES, VO, voice=narrator, max_total=voice.MAX_TOTAL[length])
+```
+- Pattern: long, short, long, short, short, repeat (5 steps; the voice pattern has 6, so every length meets every voice).
+  Idempotent per slug. Commit `content/length_state.json` with the Reel and write the value into the `length` column of
+  `content/posted.csv`.
+- **long** = 35–60 s, the "Long format" structure below.
+- **short** = 15–20 s (hard max 22 s), 4–6 scenes: hook (the `opening` of the day) → the fix in 1–2 steps on the real mini
+  table → result → either/or question + save/follow card. No roadmap, no twist, no recap scene, no story bar. One spoken
+  line per scene, 4–10 words. Same readability minimums and the same "something lands every 1–2 s" rule as the long format.
+  Reference: `tools/voice_demo.py`.
+- If the day's topic honestly needs more than 22 s, keep the assigned length and cut the topic down to one idea; if a long
+  day's topic only fills 30 s, 30–35 s is fine. Do not swap the day's length.
+- The weekly review compares short vs long (views, skip rate, watch time in seconds and as a share of length, saves,
+  comments) and length × voice.
+
 ## Long format: 35–60 s, built to be watched past the first 3–5 s (owner's request, 2026-11-29)
 Why: the owner wants longer, calmer Reels that people can follow comfortably, and the account's problem is the drop in the
 first seconds. Research on other short-form channels (2026-11-29, vendor/creator guides, their numbers are unsourced):
@@ -111,7 +130,8 @@ Every new Reel has a natural spoken voice that explains each step over the music
   import voice
   VO = {"01_hook": "All caps names? Fixed in one second.", "02_fix": "Type equals PROPER, and point it at the name."}
   narrator = voice.pick_voice(f"{DATE}-{SLUG}")   # female/male rotation
-  SCENES = voice.fit_scenes(SCENES, VO, voice=narrator)   # stretches a scene to its line (error above 60 s)
+  length = voice.pick_length(f"{DATE}-{SLUG}")    # short/long rotation
+  SCENES = voice.fit_scenes(SCENES, VO, voice=narrator, max_total=voice.MAX_TOTAL[length])   # stretches a scene to its line
   starts, total = scene_starts(SCENES)           # make the music AFTER fit_scenes so cuts match
   vt = voice.track(SCENES, VO, voice=narrator)
   voice.mix(music_wav, vt, audio_wav)            # music drops 11 dB under each line; ~-15 LUFS, peaks <= -2.5 dB
@@ -124,7 +144,7 @@ Every new Reel has a natural spoken voice that explains each step over the music
   - Write what is SPOKEN: "equals PROPER" not `=PROPER(A2)`, "Control Shift V" not `Ctrl+Shift+V`, "A two" not `A2`.
     Do not read whole formulas aloud; name the function and what to point it at.
   - Every scene may have a line, but leave at least one short beat without voice if the Reel feels crowded. Total stays
-    35–60 s with voice (hard max 60 s). If `fit_scenes` raises, shorten the lines, do not speed up the voice
+    inside the day's length (short 15–20 s, long 35–60 s). If `fit_scenes` raises, shorten the lines, do not speed up the voice
     (`voice.SPEED` stays 1.0–1.15).
   - Outro line = the same either/or question as the caption + "Tell me in the comments."
   - Accuracy rules apply to spoken text too. No claims of being a real person or an expert ("I'm an analyst..."): the voice
@@ -174,4 +194,4 @@ Every new Reel has a natural spoken voice that explains each step over the music
 2. Check `https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/...` returns HTTP 200.
 3. Windsor `execute_action` → connector `instagram`, action `create_video_post`, account `17841476311300072`,
    params `video_url`, `caption`, `thumb_offset`, `share_to_feed: true`.
-4. Append the post to `content/posted.csv` (date, category, slug, media_id, video_url, opening, voice) and push.
+4. Append the post to `content/posted.csv` (date, category, slug, media_id, video_url, opening, voice, length) and push.
