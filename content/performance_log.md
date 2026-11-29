@@ -90,3 +90,41 @@ the pattern on your own.
 2. **Voiceover on every Reel**, short or long: `voice.pick_voice` decides female/male.
 3. Hook = the `opening` named in today's row of `content/calendar.csv`; topic mix as in the 2026-11-22 rules; write `opening`,
    `voice` and `length` into `content/posted.csv`.
+
+
+## 2026-11-29 weekly review (week of 2026-11-22 → 2026-11-28)
+Source: Windsor (instagram, account 17841476311300072), pulled 2026-11-29 ~17:00 ET. 7 Reels in the window, all short (15–17 s)
+and silent. The first voiced/long Reel (2026-11-29 if-and-or, 42.3 s, af_heart) went live at 21:54 UTC today and has no data yet.
+
+**Week totals:** avg 157 views (prev. baseline ~114), avg skip 84.6% (baseline 86.9%), avg watch 3.00 s = 19% of length
+(baseline 2.53 s), 11 saves, 2 shares, 0 comments. Followers: **33** (18 on 11-22 → +15; 26 on 11-26).
+
+| Reel | opening | views | skip | watch | saves |
+|---|---|---|---|---|---|
+| 11-28 proper-case-names (cleaning) | cold_open | 442 | 82.7% | 3.40 s | 8 |
+| 11-25 groupby-one-formula (wow) | headline | 148 | 88.0% | 1.98 s | 1 |
+| 11-22 split-full-names (cleaning) | headline | 140 | 90.1% | 2.32 s | 1 |
+| 11-23 networkdays (formula) | headline | 134 | 86.2% | 2.64 s | 0 |
+| 11-26 sparklines (visual) | headline | 118 | 84.8% | 2.68 s | 1 |
+| 11-24 freeze-header-row (shortcut) | headline | 65 | 87.9% | 2.38 s | 0 |
+| 11-27 percent-change (formula) | quiz_open | 50 | 72.5% | 5.63 s | 0 |
+
+**Best 2:** proper-case-names (442 views, 8 saves, 2 shares), groupby-one-formula (148). **Worst 2 by views:** percent-change (50,
+but the best retention of the week) and freeze-header-row (65).
+
+**By opening:** headline n=5: 121 views, 87.4% skip, 2.40 s (15% of length), 3 saves · cold_open n=1: 442 views, 82.7% skip,
+3.40 s (20%), 8 saves · quiz_open n=1: 50 views, 72.5% skip, 5.63 s (37%), 0 saves. Both new openings beat `headline` on skip by
+≥5 points, but each has only 1 Reel, so not yet conclusive (rule: 2+ Reels).
+**By category:** cleaning n=2: 291 views, 9 saves (best) · formula n=2: 92 views, 79.3% skip, 4.14 s · visual/wow/shortcut n=1 each.
+**By voice / by length / before-vs-after 11-29:** no data yet. Every Reel in the window is short + silent (voice empty); the only
+voiced/long Reel is a few minutes old. Short vs long and female vs male cannot be compared until next week.
+
+**What worked:** the cold_open hook + a messy-data fix (most views, saves and shares of the account so far); quiz_open held
+viewers longest. **What didn't:** the `headline` hook (highest skip), and a plain shortcut topic (freeze row).
+
+### Önümüzdeki hafta için kurallar
+1. **Length = `voice.pick_length`, voice = `voice.pick_voice`**, never by hand; log `length` and `voice` in `content/posted.csv`.
+   Next review: "By length" and "By voice" tables + before/after 11-29 (skip, watch in s and % of length, saves, comments).
+2. **No `headline` hooks**; keep rotating `cold_open` / `quiz_open` / `chat_open` from the calendar's `opening` column until each
+   has 2+ Reels, result visible in the first frames.
+3. **At least 2 messy-data "cleaning" fixes per week** (best saves/shares so far); keep max 1 pure-syntax formula per week.
