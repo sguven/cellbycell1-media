@@ -2,3 +2,4 @@
 **/stills/
 **/music.wav
 __pycache__/
+.kokoro/

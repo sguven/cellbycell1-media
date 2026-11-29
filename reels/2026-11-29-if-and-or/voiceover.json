@@ -1,0 +1,14 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lang": "en-us",
+ "alt_voices": ["am_michael"],
+ "lines": [
+  {"id": "01_hook", "text": "Who passed? Don't check it row by row."},
+  {"id": "02_rule", "text": "Two conditions: seventy or higher, and they showed up."},
+  {"id": "03_fix", "text": "Wrap both in AND, put that inside an IF, and fill it down."},
+  {"id": "04_or", "text": "Need just one of them to be true? Swap AND for OR."},
+  {"id": "05_both", "text": "Same formula in Excel and Google Sheets."},
+  {"id": "06_outro", "text": "So, which do you use more: AND, or OR? Save this for later."}
+ ]
+}
