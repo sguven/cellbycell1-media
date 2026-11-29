@@ -14,7 +14,7 @@ When the calendar runs out, add the next 4 weeks of topics (same mix, no repeats
 Mon ~14:30 · Tue–Thu ~13:00 · Fri–Sat ~12:30 · Sun ~17:00
 
 ## Video spec
-- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, 15–25 s (max 25 s; owner's rule from the 2026-11-15 performance review: ~89% of viewers skip in the first 3 s).
+- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, 15–25 s incl. voiceover (max 25 s; owner's rule from the 2026-11-15 performance review: ~89% of viewers skip in the first 3 s).
 - Keep text out of the top 250 px and bottom 350 px (Instagram UI).
 - Fonts: Poppins (Bold titles, Medium body); formulas in DejaVu Sans Mono Bold. No emoji drawn in video.
 - Brand colors: navy `#13233F` background with a faint grid, panel navy `#26385A`, amber `#FFB020` accent,
@@ -65,6 +65,39 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
 - Motion from frame 0: punch-in zoom + quick shake on the headline, pop-in pill like "3 PROBLEMS · 1 FIX" or "10 SECONDS".
 - Cover = a hook frame where the headline and the result are fully visible (`thumb_offset` ≈ 2000–2400 ms).
 
+## Voiceover (owner's request, 2026-11-29: "a human should explain things in the video")
+Every new Reel has a natural spoken voice that explains each step over the music. On-screen text stays (most people watch muted).
+- **Engine:** Kokoro-82M (open model, Apache-2.0) via `lib/voice.py`. Offline, no account or API key, same text = same audio.
+  Default voice `af_heart` (warm American English, female); `am_michael` is the male alternative. Keep ONE voice across
+  Reels so the account has a recognizable narrator; change `voice.VOICE` only when the owner asks.
+- **Setup (once per session, before rendering):** `pip install kokoro-onnx pyloudnorm`. The model files (~350 MB) download
+  by themselves on first use into `~/.cache/kokoro` from the kokoro-onnx GitHub release (`kokoro-v1.0.onnx`,
+  `voices-v1.0.bin`). Never commit them. If the download fails, stop and report it; do not publish a silent-voice Reel
+  without saying so.
+- **In `render.py`** (full example: `tools/voice_demo.py`, output `samples/proper-case-names-voice.mp4`):
+  ```python
+  import voice
+  VO = {"01_hook": "All caps names? Fixed in one second.", "02_fix": "Type equals PROPER, and point it at the name."}
+  SCENES = voice.fit_scenes(SCENES, VO)          # stretches a scene when its line needs more time (error above 25 s)
+  starts, total = scene_starts(SCENES)           # make the music AFTER fit_scenes so cuts match
+  vt = voice.track(SCENES, VO)
+  voice.mix(music_wav, vt, audio_wav)            # music drops 11 dB under each line; ~-15 LUFS, peaks <= -2.5 dB
+  render_all(SCENES, work, mp4, audio_wav)       # audio_wav goes in ./work (git-ignored); only the mp4 is committed
+  ```
+- **Writing the lines:**
+  - One line per scene, 5–10 words, about 2–3 s. Conversational, like explaining to a coworker: contractions, short
+    sentences, no "In this video". The line adds the *why* or the action; it does not read the screen word for word.
+  - The hook line starts on frame 0 and says the promise/question of the sticker (max 8 words, hook scene ≤ 2.6 s).
+  - Write what is SPOKEN: "equals PROPER" not `=PROPER(A2)`, "Control Shift V" not `Ctrl+Shift+V`, "A two" not `A2`.
+    Do not read whole formulas aloud; name the function and what to point it at.
+  - Every scene may have a line, but leave at least one short beat without voice if the Reel feels crowded. Total stays
+    15–22 s with voice (hard max 25 s). If `fit_scenes` raises, shorten the lines, do not speed up the voice
+    (`voice.SPEED` stays 1.0–1.15).
+  - Outro line = the same either/or question as the caption + "Tell me in the comments."
+  - Accuracy rules apply to spoken text too. No claims of being a real person or an expert ("I'm an analyst..."): the voice
+    is synthetic.
+- Audition one line: `python3 lib/voice.py "Type equals PROPER." /tmp/line.wav [voice]`.
+
 ## Music rules
 - **Clean, clear sound (owner's request, 2026-11-10):** the old saw/noise-based sounds were too metallic. New Reels use ONLY the
   clean, band-limited styles in `lib/music_clean.py` (piano, marimba, kalimba, glockenspiel, nylon guitar, clean e-piano,
@@ -102,6 +135,8 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
   #xlookup #spreadsheettips). Never more than 5 (Instagram limit).
 
 ## Publishing
+0. If today's folder `reels/YYYY-MM-DD-<slug>/` already contains a finished mp4 on `main` (e.g. rendered ahead with
+   voiceover), publish that file as it is; do not re-render or overwrite it.
 1. Commit the final mp4 to `reels/YYYY-MM-DD-<slug>/<slug>.mp4` (+ `cover.jpg`, `caption.txt`) on `main` and push.
 2. Check `https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/...` returns HTTP 200.
 3. Windsor `execute_action` → connector `instagram`, action `create_video_post`, account `17841476311300072`,
