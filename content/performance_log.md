@@ -75,3 +75,18 @@ If the long Reels are skipped more often and watched for fewer seconds than the 
 2. **Voiceover on every Reel**: `voice.pick_voice` decides female/male, never by hand; log it in the `voice` column.
 3. Hook = the `opening` named in today's row of `content/calendar.csv`; topic mix as in the 2026-11-22 rules; write `opening`
    and `voice` into `content/posted.csv`.
+
+
+## 2026-11-29 (later the same day): short and long mixed (owner's request)
+The owner asked for both lengths: sometimes 15–20 s, sometimes 35–60 s. `voice.pick_length` decides (long, short, long,
+short, short, repeat) and the value goes into the new `length` column of `content/posted.csv` (all posts up to 11-28 are
+`short` and silent; 11-29 is the first `long`). This replaces rule 1 of the section above.
+**Next weekly review:** add a "By length" table (n, avg views, avg skip, avg watch in seconds and as a share of length,
+saves, comments) and, once there are enough posts, length × voice. Report which length holds viewers better; do not change
+the pattern on your own.
+
+### Önümüzdeki hafta için kurallar
+1. **Length = `voice.pick_length`** ("short" 15–20 s or "long" 35–60 s, STYLE.md "Length mix"), never by hand.
+2. **Voiceover on every Reel**, short or long: `voice.pick_voice` decides female/male.
+3. Hook = the `opening` named in today's row of `content/calendar.csv`; topic mix as in the 2026-11-22 rules; write `opening`,
+   `voice` and `length` into `content/posted.csv`.
