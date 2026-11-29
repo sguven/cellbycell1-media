@@ -1,0 +1,13 @@
+"Who passed?" Answer it for the whole list with one formula 👇
+
+✅ =IF(AND(B2>=70,C2="Yes"),"Pass","Fail") → Pass only when BOTH are true
+🔁 Swap AND for OR → Pass when at least ONE is true
+🗣️ Sound on: this one is explained out loud.
+
+Works in Excel and Google Sheets, same formula.
+
+AND or OR: which do you use more? Tell me below 👇
+
+Save this for your next spreadsheet 📌 Follow @cellbycell1 for a daily Excel & Google Sheets trick.
+
+#cellbycell1 #exceltips #googlesheets #iffunction #spreadsheettips
