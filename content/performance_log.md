@@ -59,3 +59,19 @@ drop one that is worse than `headline`, and fill the next week's `opening` colum
    `lib/hooks.py` from the matching example in `tools/hook_demo.py`. No amber headline card during the test (owner's request, 2026-11-26).
 2. One short text block in the first second (max 6 words), sheet covers at least half the screen, motion from frame 0; hook scene 2.2–2.6 s.
 3. Topic mix and length stay as in the 2026-11-22 rules (15–18 s, max 1 pure-syntax formula per week); write the `opening` used into `content/posted.csv`.
+
+
+## 2026-11-29: long format + voiceover started (owner's request)
+From 2026-11-29 every Reel is 35–60 s, has a spoken voice (female/male rotation) and follows STYLE.md "Long format" and
+"Voiceover". The opening-format test continues unchanged (`opening` column). All posts up to 11-28 are short and silent.
+**Next weekly review:** besides "By opening", compare before/after 11-29 (avg views, skip rate, avg watch time in seconds
+AND as a share of the Reel's length, saves, comments) and add a "By voice" table (`voice` column in `content/posted.csv`).
+If the long Reels are skipped more often and watched for fewer seconds than the short baseline (86.9% skip, 2.53 s) over
+5+ Reels, say so clearly in the summary to the owner and propose a middle length; do not change the length on your own.
+
+### Önümüzdeki hafta için kurallar
+1. **Length 35–60 s** with the STYLE.md "Long format" structure (hook → roadmap + open loop → numbered steps → twist →
+   payoff → recap → question). This replaces the 15–18 s rule of 2026-11-22. Something lands on screen every 1–2 s.
+2. **Voiceover on every Reel**: `voice.pick_voice` decides female/male, never by hand; log it in the `voice` column.
+3. Hook = the `opening` named in today's row of `content/calendar.csv`; topic mix as in the 2026-11-22 rules; write `opening`
+   and `voice` into `content/posted.csv`.

@@ -2,7 +2,8 @@
 
 ✅ =IF(AND(B2>=70,C2="Yes"),"Pass","Fail") → Pass only when BOTH are true
 🔁 Swap AND for OR → Pass when at least ONE is true
-🗣️ Sound on: this one is explained out loud.
+⚠️ The #1 mistake: writing AND in the middle. It goes first: AND(test1,test2)
+🔊 Sound on: every step is explained out loud.
 
 Works in Excel and Google Sheets, same formula.
 

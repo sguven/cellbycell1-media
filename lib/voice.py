@@ -62,6 +62,27 @@ def _trim(x, thr=0.004, pad=0.02):
     return x[max(0, idx[0] - p): idx[-1] + p]
 
 
+VOICES = {"F": "af_heart", "M": "am_michael"}          # female / male narrator
+PATTERN = "FMFFMM"                                      # owner's request 2026-11-29: mixed, single days and pairs
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content", "voice_state.json")
+
+
+def pick_voice(slug, state_path=STATE):
+    """Narrator for this Reel, remembered in content/voice_state.json (commit it with the Reel). Idempotent per slug.
+    Follows PATTERN (female, male, female, female, male, male, repeat) so both voices get single days and two-day runs.
+    Pass the result to fit_scenes / track as voice=..., and log it in content/posted.csv (column `voice`)."""
+    import json
+    state = {"log": []}
+    if os.path.exists(state_path):
+        with open(state_path) as f: state = json.load(f)
+    for e in state["log"]:
+        if e["slug"] == slug: return e["voice"]
+    v = VOICES[PATTERN[len(state["log"]) % len(PATTERN)]]
+    state["log"].append({"slug": slug, "voice": v})
+    with open(state_path, "w") as f: json.dump(state, f, indent=1)
+    return v
+
+
 def say(text, voice=None, speed=None):
     """One spoken line -> mono float array at SR (cached on disk by text/voice/speed)."""
     voice, speed = voice or VOICE, speed or SPEED
@@ -82,9 +103,9 @@ def duration(text, **kw): return len(say(text, **kw)) / SR
 def _lead(i): return 0.0 if i == 0 else LEAD            # the very first line starts on frame 0 (hook)
 
 
-def fit_scenes(scenes, vo, max_total=25.0, **kw):
+def fit_scenes(scenes, vo, max_total=60.0, **kw):
     """Return scenes with D stretched (to the next 0.1 s) where the spoken line is longer than the scene.
-    Raises if the Reel would pass max_total (STYLE.md: max 25 s): shorten the lines instead."""
+    Raises if the Reel would pass max_total (STYLE.md: max 60 s): shorten the lines instead."""
     unknown = set(vo) - {n for n, *_ in scenes}
     if unknown: raise ValueError(f"voiceover for unknown scenes: {sorted(unknown)}")
     out = []
