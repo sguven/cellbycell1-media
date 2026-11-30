@@ -1,0 +1,65 @@
+{
+ "slug": "iferror-clean",
+ "date": "2026-11-10",
+ "category": "formula",
+ "title": "#SAYI/0! ve #YOK hatalarını gizle",
+ "summary": "Formülünü EĞERHATA ile sar: hata çıkarsa hücre boş kalır ya da senin yazdığın mesaj görünür.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=IFERROR(B2/C2,\"\")",
+   "label": "Hata varsa boş bırak"
+  },
+  {
+   "kind": "formula",
+   "en": "=IFERROR(B2/C2,\"Adet yok\")",
+   "label": "Hata varsa mesaj göster",
+   "note": "Boş yerine 0, tire ya da kısa bir mesaj yazabilirsin."
+  }
+ ],
+ "example": {
+  "headers": [
+   "Ürün",
+   "Tutar (₺)",
+   "Adet",
+   "Birim fiyat"
+  ],
+  "rows": [
+   [
+    "Kalem",
+    "120",
+    "4",
+    "30"
+   ],
+   [
+    "Defter",
+    "90",
+    "0",
+    ""
+   ],
+   [
+    "Silgi",
+    "50",
+    "5",
+    "10"
+   ]
+  ],
+  "result": "Defter satırında #SAYI/0! yerine boş hücre görünür.",
+  "highlight_cols": [
+   3
+  ]
+ },
+ "pitfall": "EĞERHATA her hatayı yakalar, yazım hatalarını (#AD?) bile. Önce gerçek hataları düzelt, sonra yalnızca beklediğin hataları sar.",
+ "works_in": "Excel (tüm güncel sürümler) ve Google E-Tablolar. Excel'de iki bağımsız değişken de zorunlu; E-Tablolar'da ikincisi isteğe bağlı.",
+ "tags": [
+  "iferror",
+  "hata",
+  "div/0",
+  "#yok",
+  "n/a"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfkfrMVAbOx/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-10-iferror-clean/iferror-clean.mp4"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "sparklines",
+ "date": "2026-11-26",
+ "category": "visual",
+ "title": "Hücrenin içine minik grafik",
+ "summary": "Kim düşüşte? Her satıra küçük bir trend çizgisi koy, bir bakışta gör.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=SPARKLINE(B2:F2)",
+   "label": "E-Tablolar: hücre içi çizgi grafik",
+   "note": "Formülü aşağı doldur, her satır kendi grafiğini alır.",
+   "app": "sheets"
+  },
+  {
+   "kind": "formula",
+   "en": "=SPARKLINE(B3:F3,{\"color\",\"red\"})",
+   "label": "Bir satırı kırmızıyla işaretle",
+   "note": "Türkiye ayarında dizi içindeki sütun ayırıcı ters eğik çizgidir (\\).",
+   "app": "sheets"
+  },
+  {
+   "kind": "menu",
+   "text": "Ekle > Mini Grafikler > Çizgi",
+   "variant": "Excel menü yolu",
+   "note": "Veri hücrelerini seç, Tamam'a bas, sonra tutamaçtan aşağı sürükle."
+  }
+ ],
+ "example": {
+  "headers": [
+   "Temsilci",
+   "Oca",
+   "Şub",
+   "Mar",
+   "Nis",
+   "May"
+  ],
+  "rows": [
+   [
+    "Ayşe",
+    "10",
+    "12",
+    "15",
+    "14",
+    "18"
+   ],
+   [
+    "Can",
+    "16",
+    "14",
+    "12",
+    "11",
+    "9"
+   ]
+  ],
+  "result": "Ayşe yükselişte, **Can düşüşte**"
+ },
+ "works_in": "Google E-Tablolar (formül), Excel 2016+ Windows ve Excel 2021+ / Microsoft 365 Mac (menüden).",
+ "tags": [
+  "sparkline",
+  "mini grafik",
+  "trend",
+  "grafik"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgNs_b6OMMo/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-26-sparklines/sparklines.mp4"
+ }
+}

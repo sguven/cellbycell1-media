@@ -1,0 +1,47 @@
+{
+ "slug": "date-time-shortcuts",
+ "date": "2026-11-08",
+ "category": "shortcut",
+ "title": "Bugünün tarihini ve saatini anında ekle",
+ "summary": "Tarihi elle yazma. Tek kısayol, bugünün tarihini sabit bir değer olarak hücreye yazar; BUGÜN() ise her hesaplamada değişir.",
+ "items": [
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + ;",
+   "variant": "Bugünün tarihi (sabit)",
+   "label": "Kısayollar"
+  },
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + Shift + ;",
+   "variant": "Şu anki saat (sabit)"
+  },
+  {
+   "kind": "formula",
+   "en": "=TODAY()",
+   "label": "Her gün güncellenen tarih"
+  },
+  {
+   "kind": "formula",
+   "en": "=NOW()",
+   "label": "Her hesaplamada güncellenen tarih ve saat"
+  }
+ ],
+ "steps": [
+  "Kısayolla yazılan tarih değişmez: kayıt tutmak için ideal.",
+  "BUGÜN() ve ŞİMDİ() dosya her yeniden hesaplandığında güncellenir: \"bugün\" gerektiren hesaplar için ideal."
+ ],
+ "pitfall": "Kısayollar ABD klavye düzenine göre yazıldı. Türkçe Q klavyede ; tuşu Shift ile yazıldığı için çalışmayabilir; o zaman BUGÜN() yaz ve değer olarak yapıştır.",
+ "works_in": "Excel ve Google E-Tablolar. Mac'te E-Tablolar'da Ctrl yerine Cmd.",
+ "tags": [
+  "tarih",
+  "saat",
+  "today",
+  "now",
+  "kısayol"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DffxoSSDgoi/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-08-date-time-shortcuts/date-time-shortcuts.mp4"
+ }
+}

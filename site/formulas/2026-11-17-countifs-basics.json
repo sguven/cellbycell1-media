@@ -1,0 +1,77 @@
+{
+ "slug": "countifs-basics",
+ "date": "2026-11-17",
+ "category": "formula",
+ "title": "ÇOKEĞERSAY: iki koşulla say",
+ "summary": "EĞERSAY tek koşula bakar ve fazla sayabilir. ÇOKEĞERSAY bir satırı ancak tüm koşullar sağlanırsa sayar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=COUNTIFS(B2:B8,\"Satış\",C2:C8,\">60000\")",
+   "label": "İki koşul: Satış ve 60.000 üstü",
+   "note": "Kalıp: aralık, koşul, aralık, koşul."
+  },
+  {
+   "kind": "formula",
+   "en": "=COUNTIF(C2:C8,\">60000\")",
+   "label": "Tek koşul: EĞERSAY"
+  }
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Departman",
+   "Maaş (₺)"
+  ],
+  "rows": [
+   [
+    "Ali",
+    "Satış",
+    "65.000"
+   ],
+   [
+    "Elif",
+    "Operasyon",
+    "72.000"
+   ],
+   [
+    "Can",
+    "Satış",
+    "58.000"
+   ],
+   [
+    "Deniz",
+    "Satış",
+    "81.000"
+   ],
+   [
+    "Ece",
+    "Operasyon",
+    "61.000"
+   ],
+   [
+    "Mert",
+    "Satış",
+    "70.000"
+   ],
+   [
+    "Selin",
+    "İK",
+    "55.000"
+   ]
+  ],
+  "result": "EĞERSAY → **5** · ÇOKEĞERSAY → **3** (Ali, Deniz, Mert)"
+ },
+ "pitfall": "\">60000\" gibi karşılaştırmaları tırnak içinde yaz.",
+ "works_in": "Excel (2016 ve sonrası, 365) ve Google E-Tablolar, aynı sözdizimi.",
+ "tags": [
+  "countifs",
+  "countif",
+  "koşullu say",
+  "say"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/Df2hN2ooOCa/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-17-countifs-basics/countifs-basics.mp4"
+ }
+}

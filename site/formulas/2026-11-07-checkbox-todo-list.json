@@ -1,0 +1,66 @@
+{
+ "slug": "checkbox-todo-list",
+ "date": "2026-11-07",
+ "category": "visual",
+ "title": "Kendini üstünü çizen yapılacaklar listesi",
+ "summary": "Onay kutusunu işaretlediğin görev otomatik olarak üstü çizili olur. Makro yok, tek bir koşullu biçimlendirme kuralı yeter.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=$A2=TRUE",
+   "label": "Koşullu biçimlendirme formülü",
+   "note": "Kutu işaretliyse DOĞRU olur; $ işareti A sütununu sabitler."
+  },
+  {
+   "kind": "formula",
+   "en": "=COUNTIF(A2:A6,TRUE)",
+   "label": "Bonus: biten görevleri say"
+  }
+ ],
+ "steps": [
+  "A2:A6'yı seç ve onay kutusu ekle (E-Tablolar: Ekle > Onay kutusu; Excel 365: Ekle sekmesindeki Onay Kutusu). İşaretli kutu DOĞRU, boş kutu YANLIŞ değerini taşır.",
+  "B2:C6'yı seç ve formülle yeni bir koşullu biçimlendirme kuralı ekle. Excel: Giriş > Koşullu Biçimlendirme > Yeni Kural. E-Tablolar: Biçim > Koşullu biçimlendirme > Özel formül.",
+  "Biçim olarak üstü çizili yazıyı seç."
+ ],
+ "example": {
+  "headers": [
+   "Bitti",
+   "Görev"
+  ],
+  "rows": [
+   [
+    "DOĞRU",
+    "Fatura öde"
+   ],
+   [
+    "YANLIŞ",
+    "Rapor yaz"
+   ],
+   [
+    "DOĞRU",
+    "Toplantı notları"
+   ],
+   [
+    "YANLIŞ",
+    "Market"
+   ],
+   [
+    "YANLIŞ",
+    "Spor"
+   ]
+  ],
+  "result": "EĞERSAY → **2** görev bitti"
+ },
+ "works_in": "Google E-Tablolar ve Microsoft 365 için Excel (hücre içi onay kutusu bir Microsoft 365 özelliği).",
+ "tags": [
+  "checkbox",
+  "onay kutusu",
+  "to-do",
+  "görev listesi",
+  "üstü çizili"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfcuRPGHNW7/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-07-checkbox-todo-list/checkbox-todo-list.mp4"
+ }
+}

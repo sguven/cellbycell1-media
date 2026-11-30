@@ -1,0 +1,73 @@
+{
+ "slug": "sumifs-basics",
+ "date": "2026-11-09",
+ "category": "formula",
+ "title": "ÇOKETOPLA: iki koşula göre toplam",
+ "summary": "Satışları elle toplama. ÇOKETOPLA, yalnızca tüm koşulları sağlayan satırları toplar: örneğin temsilci Ayşe VE ay Ocak.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=SUMIFS(C2:C7,A2:A7,\"Ayşe\",B2:B7,\"Ocak\")",
+   "label": "İki koşullu toplam",
+   "note": "Sıra: önce toplanacak aralık, sonra aralık–koşul çiftleri. Daha fazla koşul için çift ekle."
+  },
+  {
+   "kind": "formula",
+   "en": "=SUMIF(A2:A7,\"Ayşe\",C2:C7)",
+   "label": "Tek koşul: ETOPLA",
+   "note": "Dikkat: ETOPLA'da toplanacak aralık en sonda."
+  }
+ ],
+ "example": {
+  "headers": [
+   "Temsilci",
+   "Ay",
+   "Satış (₺)"
+  ],
+  "rows": [
+   [
+    "Ayşe",
+    "Ocak",
+    "1.200"
+   ],
+   [
+    "Mehmet",
+    "Ocak",
+    "900"
+   ],
+   [
+    "Ayşe",
+    "Şubat",
+    "1.500"
+   ],
+   [
+    "Ayşe",
+    "Ocak",
+    "800"
+   ],
+   [
+    "Mehmet",
+    "Şubat",
+    "700"
+   ],
+   [
+    "Ayşe",
+    "Ocak",
+    "500"
+   ]
+  ],
+  "result": "ÇOKETOPLA → **2.500 ₺** (Ayşe, Ocak) · ETOPLA → **4.000 ₺** (Ayşe, tüm aylar)"
+ },
+ "pitfall": "ÇOKETOPLA ve ETOPLA'da aralıkların sırası ters. Metin koşullarını tırnak içine yaz: \"Ayşe\".",
+ "works_in": "Excel (2016 ve sonrası, 365, web, Mac) ve Google E-Tablolar, aynı sözdizimi.",
+ "tags": [
+  "sumifs",
+  "sumif",
+  "koşullu toplam",
+  "toplam"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfiIvdQFDoN/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-09-sumifs-basics/sumifs-basics.mp4"
+ }
+}

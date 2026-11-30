@@ -1,0 +1,66 @@
+{
+ "slug": "f4-absolute-refs",
+ "date": "2026-11-16",
+ "category": "shortcut",
+ "title": "F4: hücre başvurusunu $ ile kilitle",
+ "summary": "Formülü aşağı kopyalayınca sonuçlar sıfır mı çıkıyor? Sabit kalması gereken hücreyi $ ile kilitle; F4 bunu tek tuşla yapar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=B2*$D$2",
+   "label": "Oran hücresi kilitli",
+   "note": "Aşağı kopyalayınca B2 → B3 olur, $D$2 hep aynı kalır."
+  },
+  {
+   "kind": "shortcut",
+   "text": "F4",
+   "variant": "Formülü düzenlerken başvuruyu kilitle",
+   "note": "Basmaya devam et: $D$2 → D$2 → $D2 → D2. Mac'te Excel: Cmd + T."
+  }
+ ],
+ "example": {
+  "headers": [
+   "Satıcı",
+   "Satış (₺)",
+   "Komisyon (₺)",
+   "Oran"
+  ],
+  "rows": [
+   [
+    "Ali",
+    "1.000",
+    "50",
+    "%5"
+   ],
+   [
+    "Elif",
+    "2.400",
+    "120",
+    ""
+   ],
+   [
+    "Can",
+    "600",
+    "30",
+    ""
+   ]
+  ],
+  "result": "Kilitsiz =B2*D2 aşağı kopyalanınca boş D3, D4'e bakar ve **0** verir. Kilitli formül her satırda doğru sonucu verir.",
+  "highlight_cols": [
+   2
+  ]
+ },
+ "pitfall": "Kilitsiz formül hata vermez, sessizce yanlış sonuç verir. Kopyaladıktan sonra bir iki satırı kontrol et.",
+ "works_in": "Excel (Windows: F4, Mac: Cmd + T) ve Google E-Tablolar (F4; Mac'te Fn + F4), formül düzenlenirken.",
+ "tags": [
+  "mutlak başvuru",
+  "dolar",
+  "$",
+  "f4",
+  "sabitle"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/Df0GvGUjjLm/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-16-f4-absolute-refs/f4-absolute-refs.mp4"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "slug": "filter-function",
+ "date": "2026-11-12",
+ "category": "formula",
+ "title": "FİLTRE: tek formülle canlı filtre",
+ "summary": "Filtrelenmiş satırları kopyalayıp yapıştırma. FİLTRE, koşula uyan satırları yeni bir tabloya döker ve veri değişince kendiliğinden güncellenir.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=FILTER(A2:C7,B2:B7=\"Satış\")",
+   "label": "Tek koşul"
+  },
+  {
+   "kind": "formula",
+   "en": "=FILTER(A2:C7,(B2:B7=\"Satış\")*(C2:C7>1000))",
+   "label": "İki koşul (ikisi de doğru olmalı)",
+   "note": "Koşulları çarpmak VE anlamına gelir."
+  },
+  {
+   "kind": "formula",
+   "en": "=FILTER(A2:C7,B2:B7=\"Satış\",\"Yok\")",
+   "label": "Sonuç yoksa mesaj (Excel)",
+   "app": "excel"
+  },
+  {
+   "kind": "formula",
+   "en": "=IFNA(FILTER(A2:C7,B2:B7=\"Satış\"),\"Yok\")",
+   "label": "Sonuç yoksa mesaj (E-Tablolar)",
+   "app": "sheets"
+  }
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Departman",
+   "Prim (₺)"
+  ],
+  "rows": [
+   [
+    "Ali",
+    "Satış",
+    "1.500"
+   ],
+   [
+    "Elif",
+    "İK",
+    "800"
+   ],
+   [
+    "Can",
+    "Satış",
+    "900"
+   ],
+   [
+    "Deniz",
+    "Finans",
+    "1.200"
+   ],
+   [
+    "Ece",
+    "Satış",
+    "2.000"
+   ],
+   [
+    "Mert",
+    "İK",
+    "600"
+   ]
+  ],
+  "result": "Tek koşul → **Ali, Can, Ece** · İki koşul → **Ali, Ece**"
+ },
+ "pitfall": "Sonuç aşağı ve sağa taşar: formülün altındaki hücreler boş olmalı, yoksa #TAŞMA! hatası alırsın.",
+ "works_in": "Excel 365 / 2021 / 2024 ve Google E-Tablolar (Excel 2019 ve öncesinde yok).",
+ "tags": [
+  "filter",
+  "filtre",
+  "süz",
+  "dinamik dizi"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/Dfppc0XiSo8/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-12-filter-function/filter-function.mp4"
+ }
+}

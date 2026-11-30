@@ -1,0 +1,32 @@
+{
+ "slug": "paste-values",
+ "date": "2026-11-20",
+ "category": "shortcut",
+ "title": "Yalnızca değerleri yapıştır",
+ "summary": "Ctrl+V formülü de yapıştırır ve başvurular bozulur. Yalnızca değerleri yapıştırınca düz sayılar gelir: formül yok, bozuk başvuru yok.",
+ "items": [
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + Shift + V",
+   "variant": "Google E-Tablolar (Mac: Cmd + Shift + V)",
+   "label": "Kısayollar"
+  },
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + Alt + V",
+   "variant": "Excel (Windows): Özel Yapıştır penceresi",
+   "note": "Pencerede Değerler'i seç ve Tamam'a bas."
+  }
+ ],
+ "works_in": "Google E-Tablolar ve Windows için Excel.",
+ "tags": [
+  "değer yapıştır",
+  "paste values",
+  "özel yapıştır",
+  "kısayol"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/Df-M07EEvg2/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-20-paste-values/paste-values.mp4"
+ }
+}

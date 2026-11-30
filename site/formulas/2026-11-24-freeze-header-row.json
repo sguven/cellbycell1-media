@@ -1,0 +1,34 @@
+{
+ "slug": "freeze-header-row",
+ "date": "2026-11-24",
+ "category": "shortcut",
+ "title": "Başlık satırı kaydırırken hep görünsün",
+ "summary": "50. satıra inince hangi sütunun ne olduğunu unutma. Başlık satırını dondur, sayfayı kaydırırken üstte kalsın.",
+ "items": [
+  {
+   "kind": "menu",
+   "text": "Görünüm > Bölmeleri Dondur > Üst Satırı Dondur",
+   "variant": "Excel menü yolu",
+   "label": "Menü yolları"
+  },
+  {
+   "kind": "menu",
+   "text": "Görünüm > Dondur > 1 satır",
+   "variant": "Google E-Tablolar menü yolu"
+  }
+ ],
+ "steps": [
+  "Geri almak için Excel'de Bölmeleri Çöz'ü, E-Tablolar'da Dondur > Satır yok'u seç."
+ ],
+ "works_in": "Microsoft 365 için Excel (Windows, Mac, web) ve Google E-Tablolar.",
+ "tags": [
+  "dondur",
+  "freeze",
+  "başlık sabitle",
+  "üst satır"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgIizXIjJZz/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-24-freeze-header-row/freeze-header-row.mp4"
+ }
+}

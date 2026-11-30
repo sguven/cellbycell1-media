@@ -1,0 +1,56 @@
+{
+ "slug": "networkdays",
+ "date": "2026-11-23",
+ "category": "formula",
+ "title": "İki tarih arasındaki iş gününü say",
+ "summary": "\"30 gün\" sandığın süre aslında 23 iş günü olabilir. TAMİŞGÜNÜ hafta sonlarını ve istersen tatilleri atlar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=NETWORKDAYS(B2,C2)",
+   "label": "Pazartesi–Cuma günlerini say",
+   "note": "Başlangıç ve bitiş günü de sayılır."
+  },
+  {
+   "kind": "formula",
+   "en": "=NETWORKDAYS(B2,C2,F2:F4)",
+   "label": "Tatilleri de çıkar",
+   "note": "F2:F4'teki tarihler atlanır."
+  }
+ ],
+ "example": {
+  "headers": [
+   "İş",
+   "Başlangıç",
+   "Bitiş",
+   "Takvim günü",
+   "İş günü"
+  ],
+  "rows": [
+   [
+    "Proje",
+    "01.12.2026",
+    "31.12.2026",
+    "30",
+    "23"
+   ]
+  ],
+  "result": "=C2-B2 → **30** takvim günü · TAMİŞGÜNÜ → **23** iş günü",
+  "highlight_cols": [
+   4
+  ]
+ },
+ "pitfall": "Hafta sonun Cumartesi–Pazar değilse TAMİŞGÜNÜ.ULUSL kullan.",
+ "works_in": "Excel 2007+ / Microsoft 365 ve Google E-Tablolar.",
+ "tags": [
+  "networkdays",
+  "iş günü",
+  "tarih farkı",
+  "tatil",
+  "termin"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgGIQ1-lQ0G/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-23-networkdays/networkdays.mp4"
+ }
+}

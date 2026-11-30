@@ -1,0 +1,123 @@
+{
+ "_note": "English Excel name -> Turkish Excel name, each checked on support.microsoft.com/tr-tr (2026-11-30). Add a name only after checking it there; the site build refuses formulas that use a function missing here.",
+ "XLOOKUP": {
+  "tr": "ÇAPRAZARA",
+  "verified": "2026-11-30"
+ },
+ "VLOOKUP": {
+  "tr": "DÜŞEYARA",
+  "verified": "2026-11-30"
+ },
+ "UNIQUE": {
+  "tr": "BENZERSİZ",
+  "verified": "2026-11-30"
+ },
+ "COUNTIF": {
+  "tr": "EĞERSAY",
+  "verified": "2026-11-30"
+ },
+ "COUNTIFS": {
+  "tr": "ÇOKEĞERSAY",
+  "verified": "2026-11-30"
+ },
+ "SUMIF": {
+  "tr": "ETOPLA",
+  "verified": "2026-11-30"
+ },
+ "SUMIFS": {
+  "tr": "ÇOKETOPLA",
+  "verified": "2026-11-30"
+ },
+ "IFERROR": {
+  "tr": "EĞERHATA",
+  "verified": "2026-11-30"
+ },
+ "IFNA": {
+  "tr": "EĞERYOKSA",
+  "verified": "2026-11-30"
+ },
+ "FILTER": {
+  "tr": "FİLTRE",
+  "verified": "2026-11-30"
+ },
+ "TRIM": {
+  "tr": "KIRP",
+  "verified": "2026-11-30"
+ },
+ "LEN": {
+  "tr": "UZUNLUK",
+  "verified": "2026-11-30"
+ },
+ "TEXTJOIN": {
+  "tr": "METİNBİRLEŞTİR",
+  "verified": "2026-11-30"
+ },
+ "SORT": {
+  "tr": "SIRALA",
+  "verified": "2026-11-30"
+ },
+ "COUNTA": {
+  "tr": "BAĞ_DEĞ_DOLU_SAY",
+  "verified": "2026-11-30"
+ },
+ "TEXTSPLIT": {
+  "tr": "METİNBÖL",
+  "verified": "2026-11-30"
+ },
+ "NETWORKDAYS": {
+  "tr": "TAMİŞGÜNÜ",
+  "verified": "2026-11-30"
+ },
+ "NETWORKDAYS.INTL": {
+  "tr": "TAMİŞGÜNÜ.ULUSL",
+  "verified": "2026-11-30"
+ },
+ "GROUPBY": {
+  "tr": "GRUPLAÖLÇÜT",
+  "verified": "2026-11-30"
+ },
+ "PROPER": {
+  "tr": "YAZIM.DÜZENİ",
+  "verified": "2026-11-30"
+ },
+ "UPPER": {
+  "tr": "BÜYÜKHARF",
+  "verified": "2026-11-30"
+ },
+ "LOWER": {
+  "tr": "KÜÇÜKHARF",
+  "verified": "2026-11-30"
+ },
+ "IF": {
+  "tr": "EĞER",
+  "verified": "2026-11-30"
+ },
+ "AND": {
+  "tr": "VE",
+  "verified": "2026-11-30"
+ },
+ "OR": {
+  "tr": "YADA",
+  "verified": "2026-11-30"
+ },
+ "TODAY": {
+  "tr": "BUGÜN",
+  "verified": "2026-11-30"
+ },
+ "NOW": {
+  "tr": "ŞİMDİ",
+  "verified": "2026-11-30"
+ },
+ "TRUE": {
+  "tr": "DOĞRU",
+  "verified": "2026-11-30"
+ },
+ "FALSE": {
+  "tr": "YANLIŞ",
+  "verified": "2026-11-30"
+ },
+ "SUM": {
+  "tr": "TOPLA",
+  "verified": "2026-11-30"
+ }
+}

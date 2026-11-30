@@ -1,0 +1,70 @@
+{
+ "slug": "count-unique",
+ "date": "2026-11-21",
+ "category": "formula",
+ "title": "Benzersiz değerleri tek formülle say",
+ "summary": "10 sipariş var ama kaç farklı müşteri? BAĞ_DEĞ_DOLU_SAY tekrarları da sayar; önce BENZERSİZ ile tekrarları at, sonra say.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=COUNTA(UNIQUE(A2:A11))",
+   "label": "Her adı bir kez say"
+  },
+  {
+   "kind": "formula",
+   "en": "=COUNTUNIQUE(A2:A11)",
+   "label": "E-Tablolar kısayolu",
+   "app": "sheets"
+  }
+ ],
+ "example": {
+  "headers": [
+   "Müşteri"
+  ],
+  "rows": [
+   [
+    "Ayşe"
+   ],
+   [
+    "Can"
+   ],
+   [
+    "Ayşe"
+   ],
+   [
+    "Elif"
+   ],
+   [
+    "Mert"
+   ],
+   [
+    "Can"
+   ],
+   [
+    "Deniz"
+   ],
+   [
+    "Ayşe"
+   ],
+   [
+    "Selin"
+   ],
+   [
+    "Elif"
+   ]
+  ],
+  "result": "10 sipariş → **6** farklı müşteri"
+ },
+ "pitfall": "Aralıkta boş hücre olmasın; BENZERSİZ boşluğu da bir değer sayar.",
+ "works_in": "Excel 365 / 2021+ ve Google E-Tablolar.",
+ "tags": [
+  "benzersiz say",
+  "count unique",
+  "farklı değer",
+  "unique"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgAw91fDXE8/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-21-count-unique/count-unique.mp4"
+ }
+}
