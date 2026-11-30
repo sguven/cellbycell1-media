@@ -1,0 +1,15 @@
+{
+ "voice": "tr-TR-EmelNeural",
+ "rate": "-4%",
+ "lines": {
+  "01_hook": "Mehmet kaç yaşında? Doğum günü yarın.",
+  "02_road": "Bunu tek formülle hesaplıyoruz. Sonda da çok yapılan bir hatayı göstereceğim.",
+  "03_formula": "Yaş sütununa ETARİHLİ formülünü yaz. Ayşe otuz altı çıktı.",
+  "04_parts": "İlk parça doğum tarihi. İkincisi bugünün tarihi. Y de tam yıl demek.",
+  "05_fill": "Şimdi formülü aşağı çek. Mehmet yirmi dokuz, çünkü doğum günü daha gelmedi.",
+  "06_sheets": "Google E-Tablolar'da formülün adı DATEDIF. Gerisi aynı.",
+  "07_mistake": "Çoğu kişi gün farkını üç yüz altmış beşe bölüyor. O zaman Mehmet otuz çıkıyor. Bu yanlış.",
+  "08_recap": "Kısaca: ETARİHLİ kullan, üç yüz altmış beşe bölme.",
+  "09_outro": "Sen yaşı nasıl hesaplıyordun? Yorumlara yaz."
+ }
+}
