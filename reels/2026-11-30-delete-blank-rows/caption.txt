@@ -1,0 +1,14 @@
+Tablonda boş satırlar mı var? Tek tek silme, tek seferde temizle 👇
+
+🟩 Excel: Ad gibi hep dolu bir sütunu seç → Ctrl+G → Özel → boş hücreleri işaretle → Tamam → sağ tık → Sil → Tüm satır
+🟦 Google E-Tablolar: Veri → Filtre oluştur → sadece boşları göster → satırları sil → filtreyi kaldır
+⚠️ En sık hata: bütün tabloyu seçmek. Tek bir hücresi boş olan dolu satır da silinir.
+🔊 Sesi aç: adım adım anlatıyorum.
+
+Excel ve Google E-Tablolar'da çalışır.
+
+Boş satırları elle mi siliyordun? Yorumlara yaz 👇
+
+Kaydet, lazım olunca aç 📌 Her gün bir Excel ve Google E-Tablolar ipucu için @cellbycell1'i takip et.
+
+#cellbycell1 #exceldersleri #excelipuçları #veritemizleme #googletablolar
