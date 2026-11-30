@@ -7,6 +7,10 @@
   {
    "slug": "2026-11-30-color-scale-heatmap",
    "length": "long"
+  },
+  {
+   "slug": "2026-11-30-delete-blank-rows",
+   "length": "long"
   }
  ]
 }

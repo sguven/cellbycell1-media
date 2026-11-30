@@ -1,0 +1,15 @@
+{
+ "voice": "tr-TR-EmelNeural",
+ "rate": "-4%",
+ "lines": {
+  "01_hook": "Boş satırlar mı? Tek seferde sil.",
+  "02_road": "Üç adımda boş satırları temizleyelim. Sona kadar kal, bir de hata göstereceğim.",
+  "03_select": "Önce her dolu satırda hep dolu olan bir sütunu seç. Burada Ad sütunu.",
+  "04_goto": "Kontrol ve G'ye bas. Özel'e tıkla, boş hücreleri işaretle, Tamam de.",
+  "05_delete": "Şimdi sağ tıkla. Sil, sonra Tüm satır. Boş satırlar bir anda gitti.",
+  "06_sheets": "Google E-Tablolar'da: Veri menüsünden filtre oluştur, sadece boşları göster, o satırları sil.",
+  "07_mistake": "En sık hata: bütün tabloyu seçmek. Tek boş hücresi olan satır da gider. Zeynep silindi!",
+  "08_recap": "Kısaca: tek sütun seç, boş hücreleri bul, tüm satırı sil.",
+  "09_outro": "Boş satırları elle mi siliyordun? Yorumlara yaz."
+ }
+}
