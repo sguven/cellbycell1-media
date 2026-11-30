@@ -1,0 +1,11 @@
+{
+ "voice": ["tr-TR-EmelNeural", "tr-TR-AhmetNeural"],
+ "rate": "+6%",
+ "lines": {
+  "01_hook": "Bu tabloyu tek tıkla ısı haritasına çevir.",
+  "02_fix": "Sayıları seç, Koşullu Biçimlendirme'ye gir ve Renk Ölçekleri'ni aç.",
+  "03_result": "Yüksek satışlar yeşil, düşükler kırmızı. Sorunlu ayı hemen görürsün.",
+  "04_formula": "Eşittir EĞER yaz. Not yetmiş ve üzeriyse Geçti, değilse Kaldı.",
+  "05_outro": "Sen hangisini kullanıyorsun, Excel mi, Google Sheets mi? Yorumlara yaz."
+ }
+}

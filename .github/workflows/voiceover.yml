@@ -1,0 +1,41 @@
+name: Voice-over
+
+# Synthesizes the Turkish narration lines in reels/*/voiceover.json (Edge neural voices via edge-tts) and commits the
+# mp3 files back to the same branch under reels/<dir>/vo/. See lib/voice.py and STYLE.md "Seslendirme".
+on:
+  push:
+    paths:
+      - "reels/**/voiceover.json"
+      - "samples/**/voiceover.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voiceover-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  synth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install --quiet edge-tts numpy
+      - name: Synthesize
+        run: python3 tools/synth_voice.py
+      - name: Commit voice files
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reels/*/vo samples/*/vo 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Voice-over audio (generated)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
