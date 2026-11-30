@@ -1,20 +1,50 @@
 # @cellbycell1 — Reels style guide and daily workflow
 
-Faceless, animated Excel & Google Sheets tips for a US audience, in English.
-One Reel per day, posted automatically via the Windsor.ai for Social Media connector
+Faceless, animated Excel & Google Sheets (Google E-Tablolar) tips **in Turkish, for an audience in Türkiye**
+(owner's request 2026-11-30: "artık videoları ve paylaşımları Türkçe yayınlayalım, ses de Türkçe olsun, doğal").
+Everything the viewer reads or hears is Turkish: on-screen text, stickers, table contents, voiceover, caption, hashtags.
+See "Türkçe" below; it takes priority over any English example text that is still in this file or in older Reels.
+Code, comments, commit messages and this guide stay in English. One Reel per day, posted automatically via the Windsor.ai for Social Media connector
 (Instagram account id `17841476311300072`, action `create_video_post`).
 Sister account of @cleaneverycorner (same pipeline, different brand).
+
+## Türkçe (language rules, from 2026-11-30)
+- **Natural Turkish, not translated English.** Write the way a helpful coworker talks: "sen" form, short sentences,
+  everyday words ("Rakam yığını mı? Isı haritası yap"). No "Bu videoda...", no word-for-word translations of English hooks.
+- **Product names:** "Excel" and "Google E-Tablolar" (the official Turkish name of Google Sheets; "E-Tablolar" for short
+  on screen). In hashtags #googlesheets is fine.
+- **Function names and separators (accuracy!):** Turkish Excel uses Turkish function names and `;` between arguments
+  (`=EĞER(B2>=70;"Geçti";"Kaldı")`, DÜŞEYARA, ÇAPRAZARA, ETOPLA, ÇOKETOPLA, EĞERHATA ...). Google E-Tablolar keeps the
+  English names by default, also with `;` in the Türkiye locale. So: show the Turkish Excel formula as the main formula and
+  the English name once next to it ("EĞER = IF"), and say on the "works in" scene that E-Tablolar uses the English name.
+  Look up every Turkish function name and menu path on support.microsoft.com/tr-tr and support.google.com (hl=tr) before
+  rendering; never translate a function or menu name yourself. Decimal comma and `.` thousands separator in tables
+  (1.250,50), dates as GG.AA.YYYY, currency ₺.
+- **Menu names exactly as in the Turkish UI** (e.g. Excel: Giriş > Koşullu Biçimlendirme > Renk Ölçekleri;
+  E-Tablolar: Biçim > Koşullu biçimlendirme > Renk skalası).
+- **Table contents are Turkish too:** Turkish first names (no surnames of real people, no real companies), cities, months,
+  ₺ amounts. Headers like Ay, Satış, Ad, Not, Sonuç.
+- **Uppercase:** Python's `.upper()` turns "i" into "I"; type Turkish capitals yourself ("GİRİŞ", "ÇÖZÜM", "İPUCU") and
+  check ı/İ/ğ/ş in the stills. Poppins and DejaVu Sans Mono have all Turkish letters.
+- **Standard texts:** outro card "Kaydet, lazım olunca aç!" + "Takip et: @cellbycell1" + "Cevabını yorumlara yaz" (the
+  defaults of `outro()`); steps "1. ADIM / 3"; tags ÇÖZÜM, SONUÇ, DİKKAT, İPUCU, HATA; roadmap "Tek formül, 3 adım";
+  open-loop teaser "+ EN SIK YAPILAN HATA"; the voice says "sona kadar kal" once in long Reels.
+- Reference implementation of a Turkish Reel: `reels/2026-11-30-color-scale-heatmap/render.py` (long + calm, cold_open).
+  Reels before 2026-11-30 are English and stay as they are.
 
 ## Weekly mix
 Roughly 3 formula + 2 shortcut/productivity + 1 data-cleaning + 1 visual (formatting, charts, checkboxes) per week.
 The plan lives in `content/calendar.csv`; every post is logged in `content/posted.csv`.
 When the calendar runs out, add the next 4 weeks of topics (same mix, no repeats of `posted.csv`) and commit them.
 
-## Posting times (US Eastern, from the setup guide; adjust after 2 weeks of Insights)
-Mon ~14:30 · Tue–Thu ~13:00 · Fri–Sat ~12:30 · Sun ~17:00
+## Posting times (Türkiye prime time, owner's request 2026-11-30)
+The scheduled tasks start at these Europe/Istanbul times; rendering takes ~10–20 min, so the Reel goes live around
+20:30–21:15, inside the Turkish evening peak (roughly 19:00–22:00):
+Mon–Thu 20:23 · Fri–Sat 20:47 · Sun 20:13 (the Sunday task also does the weekly review).
+The Reel's date is still the America/New_York date (the same calendar day at those hours).
 
 ## Video spec
-- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, **short (15–20 s) or long (35–60 s), both with voiceover**; which one is decided per Reel by `voice.pick_length` (owner's request 2026-11-29; see "Length mix").
+- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, **always long (35–60 s) with a calm voiceover** (owner's request 2026-11-30; see "Format: striking hook, calm explanation").
 - Keep text out of the top 250 px and bottom 350 px (Instagram UI).
 - Fonts: Poppins (Bold titles, Medium body); formulas in DejaVu Sans Mono Bold. No emoji drawn in video.
 - Brand colors: navy `#13233F` background with a faint grid, panel navy `#26385A`, amber `#FFB020` accent,
@@ -25,8 +55,8 @@ Mon ~14:30 · Tue–Thu ~13:00 · Fri–Sat ~12:30 · Sun ~17:00
   for data validation / UI steps: `Sheet.draw(dropdowns=...)` (status chips + arrow), `dropdown_list`, `pointer`,
   `panel` + `form_field` (drawn dialogs with typing inputs).
 - Structure: hook (≈2–3 s) → problem or "why" → the fix on a real mini table (formula AFTER the result) → optional bonus
-  → "Works in" (Excel version + Google Sheets, or flag if one app only) → outro card "Save this for your next spreadsheet!"
-  + "Follow @cellbycell1". At most 2 short text blocks on screen at once, low text density, and something must change on screen
+  → "Nerede çalışır" (Excel version + Google E-Tablolar, or flag if one app only) → outro card "Kaydet, lazım olunca aç!"
+  + "Takip et: @cellbycell1". At most 2 short text blocks on screen at once, low text density, and something must change on screen
   at least every 2–3 s (see "Long format"). The last frame crossfades back into the first (`loop_back` in engine.py) so the Reel loops.
 - Reference implementation: `reels/2026-11-05-xlookup-vs-vlookup/render.py` (first Reel).
   Each Reel gets its own folder with `render.py`, the mp4, `cover.jpg` and `caption.txt`.
@@ -65,24 +95,18 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
 - Motion from frame 0: punch-in zoom + quick shake on the headline, pop-in pill like "3 PROBLEMS · 1 FIX" or "10 SECONDS".
 - Cover = a hook frame where the headline and the result are fully visible (`thumb_offset` ≈ 2000–2400 ms).
 
-## Length mix: short and long Reels alternate (owner's request, 2026-11-29)
-The owner wants both: sometimes a quick 15–20 s Reel, sometimes a 35–60 s one. Never pick by hand:
-```python
-length = voice.pick_length(f"{DATE}-{SLUG}")      # "short" or "long"; reads/writes content/length_state.json
-SCENES = voice.fit_scenes(SCENES, VO, voice=narrator, max_total=voice.MAX_TOTAL[length])
-```
-- Pattern: long, short, long, short, short, repeat (5 steps; the voice pattern has 6, so every length meets every voice).
-  Idempotent per slug. Commit `content/length_state.json` with the Reel and write the value into the `length` column of
-  `content/posted.csv`.
-- **long** = 35–60 s, the "Long format" structure below.
-- **short** = 15–20 s (hard max 22 s), 4–6 scenes: hook (the `opening` of the day) → the fix in 1–2 steps on the real mini
-  table → result → either/or question + save/follow card. No roadmap, no twist, no recap scene, no story bar. One spoken
-  line per scene, 4–10 words. Same readability minimums and the same "something lands every 1–2 s" rule as the long format.
-  Reference: `tools/voice_demo.py`.
-- If the day's topic honestly needs more than 22 s, keep the assigned length and cut the topic down to one idea; if a long
-  day's topic only fills 30 s, 30–35 s is fine. Do not swap the day's length.
-- The weekly review compares short vs long (views, skip rate, watch time in seconds and as a share of length, saves,
-  comments) and length × voice.
+## Format: striking hook, calm explanation (owner's request, 2026-11-30; replaces the short/long mix)
+Owner, 2026-11-30: "daha ilgi çekici bir giriş ve devamında daha sakince anlatım, video süresi daha uzun olsun, süre kısa
+diye hızlı hızlı anlatmasın". So every Reel is **long (35–60 s)** and has two speeds:
+- **Hook, 0–3 s: fast and striking.** The `opening` of the day with the result already moving in frame 3, one punchy
+  question/promise sticker (max 6 words, e.g. "Hangi ay battı? 1 saniyede gör"), shake on the reveal. The hook line is the
+  only short, quick line.
+- **After the hook: calm.** One idea per scene, short sentences, the voice slower (`voice.RATE` = -4%) with a pause before
+  (`LEAD` 0.3 s) and after (`TAIL` 0.7 s) every line, so nobody feels rushed. Never speed the voice up or cram words to
+  stay under 60 s: drop a scene instead. Animations inside a scene are timed as fractions of the scene length `D`
+  (the voice stretches scenes), so something still lands every 1–2 s.
+- `voice.pick_length()` now always returns "long" (`LENGTH_PATTERN = "L"`); keep calling it and keep logging `length`.
+  Older Reels were mixed short/long (2026-11-29); the weekly review compares the calm long format against them.
 
 ## Long format: 35–60 s, built to be watched past the first 3–5 s (owner's request, 2026-11-29)
 Why: the owner wants longer, calmer Reels that people can follow comfortably, and the account's problem is the drop in the
@@ -113,43 +137,54 @@ Reference implementation: `reels/2026-11-29-if-and-or/render.py`.
 - Do not pad: every scene must add one new fact. If the topic only fills 30 s honestly, 30–35 s is fine; never over 60 s.
 - Music: one track for the whole Reel as before; impacts on each reveal, whoosh on every cut.
 
-## Voiceover (owner's request, 2026-11-29: "a human should explain things in the video")
-Every new Reel has a natural spoken voice that explains each step over the music. On-screen text stays (most people watch muted).
-- **Engine:** Kokoro-82M (open model, Apache-2.0) via `lib/voice.py`. Offline, no account or API key, same text = same audio.
-  **Two narrators, mixed (owner's request 2026-11-29):** `af_heart` (female) and `am_michael` (male), in the pattern
-  female, male, female, female, male, male, repeat, so each gets single days and two-day runs. Never pick by hand:
+## Voiceover / Seslendirme (Turkish from 2026-11-30: "ses de Türkçe olsun, doğal")
+Every new Reel has a natural spoken Turkish voice that explains each step over the music. On-screen text stays (most people watch muted).
+- **Engine:** Microsoft Edge neural voices through the free `edge-tts` package (no account, no API key), in `lib/voice.py`.
+  Kokoro (the English voice until 2026-11-29) cannot speak Turkish and is kept only for re-rendering old Reels.
+  **Two narrators, mixed (owner's request 2026-11-29, unchanged):** `tr-TR-EmelNeural` (female) and `tr-TR-AhmetNeural`
+  (male), in the pattern female, male, female, female, male, male, repeat. Never pick by hand:
   `narrator = voice.pick_voice(f"{DATE}-{SLUG}")` (reads/writes `content/voice_state.json`, idempotent per slug) and pass
   `voice=narrator` to `fit_scenes` and `track`. Commit `content/voice_state.json` with the Reel and write the voice into
   the `voice` column of `content/posted.csv`; the weekly review compares skip rate and watch time by voice.
-- **Setup (once per session, before rendering):** `pip install kokoro-onnx pyloudnorm`. The model files (~350 MB) download
-  by themselves on first use into `~/.cache/kokoro` from the kokoro-onnx GitHub release (`kokoro-v1.0.onnx`,
-  `voices-v1.0.bin`). Never commit them. If the download fails, stop and report it; do not publish a silent-voice Reel
-  without saying so.
-- **In `render.py`** (full example: `tools/voice_demo.py`, output `samples/proper-case-names-voice.mp4`):
+- **Setup (once per session, before rendering):** `pip install edge-tts pyloudnorm`.
+- **How the audio is made:** the voices are synthesized online and cloud sessions usually cannot reach that host. So:
+  1. `voice.request(HERE, VO, narrator)` in `render.py` writes `voiceover.json` into the Reel's folder and tries the voice
+     service directly. If that works (e.g. on a computer), the mp3 files land in `vo/` and the script just continues.
+  2. If it raises `VoiceNotReady`: commit and push `voiceover.json` (to the branch you are working on, `main` in the
+     daily task). The GitHub workflow "Voice-over" (`.github/workflows/voiceover.yml`) synthesizes the lines and commits
+     `reels/<folder>/vo/*.mp3` back to the same branch, usually within 1–2 minutes.
+  3. `git pull` every 20 s (up to 5 min) until the mp3 files are there, then run `render.py` again.
+  Changing a line = new file name, so push `voiceover.json` again after every text change. Commit `voiceover.json` and
+  `vo/` with the Reel (a few 20–40 kB files). If the audio still is not there after 5 minutes, try once more; do not
+  publish a silent-voice Reel without saying so.
+- **In `render.py`** (full example: `reels/2026-11-30-color-scale-heatmap/render.py`):
   ```python
   import voice
-  VO = {"01_hook": "All caps names? Fixed in one second.", "02_fix": "Type equals PROPER, and point it at the name."}
+  VO = {"01_hook": "Bu rakam yığınını ısı haritasına çevir.", "02_fix": "Sayıları seç. Giriş sekmesinde ..."}
   narrator = voice.pick_voice(f"{DATE}-{SLUG}")   # female/male rotation
-  length = voice.pick_length(f"{DATE}-{SLUG}")    # short/long rotation
+  length = voice.pick_length(f"{DATE}-{SLUG}")    # always "long" since 2026-11-30
+  voice.request(HERE, VO, narrator)               # lines -> vo/*.mp3 (see above)
   SCENES = voice.fit_scenes(SCENES, VO, voice=narrator, max_total=voice.MAX_TOTAL[length])   # stretches a scene to its line
   starts, total = scene_starts(SCENES)           # make the music AFTER fit_scenes so cuts match
   vt = voice.track(SCENES, VO, voice=narrator)
   voice.mix(music_wav, vt, audio_wav)            # music drops 11 dB under each line; ~-15 LUFS, peaks <= -2.5 dB
   render_all(SCENES, work, mp4, audio_wav)       # audio_wav goes in ./work (git-ignored); only the mp4 is committed
   ```
-- **Writing the lines:**
-  - One line per scene, 6–18 words, about 2–6 s (hook line max 8 words). Conversational, like explaining to a coworker: contractions, short
-    sentences, no "In this video". The line adds the *why* or the action; it does not read the screen word for word.
-  - The hook line starts on frame 0 and says the promise/question of the sticker (max 8 words, hook scene ≤ 2.6 s).
-  - Write what is SPOKEN: "equals PROPER" not `=PROPER(A2)`, "Control Shift V" not `Ctrl+Shift+V`, "A two" not `A2`.
-    Do not read whole formulas aloud; name the function and what to point it at.
-  - Every scene may have a line, but leave at least one short beat without voice if the Reel feels crowded. Total stays
-    inside the day's length (short 15–20 s, long 35–60 s). If `fit_scenes` raises, shorten the lines, do not speed up the voice
-    (`voice.SPEED` stays 1.0–1.15).
-  - Outro line = the same either/or question as the caption + "Tell me in the comments."
-  - Accuracy rules apply to spoken text too. No claims of being a real person or an expert ("I'm an analyst..."): the voice
-    is synthetic.
-- Audition one line: `python3 lib/voice.py "Type equals PROPER." /tmp/line.wav [voice]`.
+- **Writing the lines (Turkish):**
+  - One line per scene, 1–3 short sentences, about 6–18 words (hook line max 7 words). At the calm rate Turkish runs
+    about 2 words per second, plus the pauses. Conversational "sen" form, like explaining to a coworker:
+    "Sayıları seç.", "Sorun hemen göze çarpıyor." The line adds the *why* or the action; it does not read the screen word for word.
+  - The hook line starts on frame 0 and says the promise/question of the sticker (hook scene ≤ 2.8 s).
+  - Write what is SPOKEN: "eşittir EĞER" not `=EĞER(A2...)`, "Kontrol Shift V" not `Ctrl+Shift+V`, "A iki" not `A2`,
+    numbers as words ("yetmiş"). Do not read whole formulas aloud; name the function and what to point it at.
+    English function names are read by a Turkish voice: write them the way they should sound only if the audition is
+    wrong; prefer the Turkish function name in speech.
+  - Total 35–60 s. If `fit_scenes` raises, drop a scene or shorten a line; never speed up the voice (`voice.RATE` stays
+    between -10% and +0%).
+  - Outro line = the same either/or question as the caption + "Yorumlara yaz."
+  - Accuracy rules apply to spoken text too. No claims of being a real person or an expert: the voice is synthetic.
+- Audition one line (needs network access to the voice service): `python3 lib/voice.py "Eşittir EĞER yaz." /tmp/line.wav [voice]`.
+  Listenable samples of both narrators: `samples/tr-voices/`.
 
 ## Music rules
 - **Clean, clear sound (owner's request, 2026-11-10):** the old saw/noise-based sounds were too metallic. New Reels use ONLY the
@@ -172,20 +207,23 @@ Every new Reel has a natural spoken voice that explains each step over the music
 - About -15 LUFS integrated, peaks ≤ -1.5 dB (the generator outputs ≤ -2 dB), fade out the last 1.5 s.
 
 ## Accuracy rules
-- Every formula, shortcut and menu path must be correct. Check against Microsoft Support and Google Docs Editors Help
+- Every formula, shortcut and menu path must be correct **in the Turkish versions** (function names, `;` separator, menu
+  names: see "Türkçe"). Check against Microsoft Support (support.microsoft.com/tr-tr) and Google Docs Editors Help (hl=tr)
   before rendering, and compute every result shown on screen from the table (no made-up outputs).
 - Say which app/version it works in. Flag differences between Excel and Sheets (e.g. SORT order argument:
   Excel uses 1/-1, Sheets uses TRUE/FALSE; shortcuts that differ on Mac/Windows).
 - Mac vs Windows: show Windows keys and mention "Cmd on Mac" when it applies.
 - No Microsoft/Google logos or product screenshots; draw the sheet ourselves. No claims of being a real person or an expert.
 
-## Caption
-- Short and scannable, max ~900 characters (hard limit 2200). Line 1: hook (a question or the result; don't start with
-  "Stop..." every day). Then at most 3 short lines with the formula(s)/keys and what they do, one line on where it works,
-  a comment question ("Which do you use: X or Y? 👇" / "What should I cover next? 👇"), then
-  "Save this for your next spreadsheet 📌 Follow @cellbycell1 for a daily Excel & Google Sheets trick."
-- Exactly 5 hashtags total: `#cellbycell1` + 4 topic tags (base: #exceltips #googlesheets, plus 2 specific like
-  #xlookup #spreadsheettips). Never more than 5 (Instagram limit).
+## Caption (Turkish)
+- Short and scannable, max ~900 characters (hard limit 2200). Line 1: hook (a question or the result). Then at most 3
+  short lines with the formula(s)/keys/menu path and what they do, "🔊 Sesi aç: adım adım anlatıyorum." (not "I am a
+  person"), one line on where it works ("Excel ve Google E-Tablolar'da çalışır."), the same either/or comment question
+  as the video ("Excel mi, E-Tablolar mı? Yorumlara yaz 👇"), then
+  "Kaydet, lazım olunca aç 📌 Her gün bir Excel ve Google E-Tablolar ipucu için @cellbycell1'i takip et."
+- Exactly 5 hashtags total: `#cellbycell1` + 4 Turkish-audience tags (base: #exceldersleri #excelipuçları, plus 2 specific
+  like #koşullubiçimlendirme #googletablolar #düşeyara #exceleğitimi #excelformülleri #ofisipuçları). Never more than 5
+  (Instagram limit). No English-audience tags (#exceltips, #spreadsheettips) any more.
 
 ## Publishing
 0. If today's folder `reels/YYYY-MM-DD-<slug>/` already contains a finished mp4 on `main` (e.g. rendered ahead with
@@ -195,3 +233,4 @@ Every new Reel has a natural spoken voice that explains each step over the music
 3. Windsor `execute_action` → connector `instagram`, action `create_video_post`, account `17841476311300072`,
    params `video_url`, `caption`, `thumb_offset`, `share_to_feed: true`.
 4. Append the post to `content/posted.csv` (date, category, slug, media_id, video_url, opening, voice, length) and push.
+   `voice` = the narrator's name (`tr-TR-EmelNeural` / `tr-TR-AhmetNeural`).

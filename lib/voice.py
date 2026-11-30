@@ -1,31 +1,42 @@
-"""Spoken voiceover for Reels: natural neural voice, generated offline, mixed over the music.
+"""Spoken voiceover for Reels: natural neural voice mixed over the music. TURKISH since 2026-11-30 (owner's request).
 
-Engine: Kokoro-82M (Apache-2.0 open model) through the `kokoro-onnx` package. Runs on CPU in a few seconds per Reel,
-needs no account or API key, and the same text always gives the same audio (so a Reel can be re-rendered).
-Setup (once per machine/session):  pip install kokoro-onnx pyloudnorm
-The model files (~350 MB) are downloaded on first use into ~/.cache/kokoro (never commit them).
+Engine: Microsoft Edge neural voices through the free `edge-tts` package (no account or API key):
+tr-TR-EmelNeural (female) and tr-TR-AhmetNeural (male). Kokoro, used for the English Reels until 2026-11-29, has no
+Turkish voice; it is kept only so that old Reels can be re-rendered (voices af_heart / am_michael).
 
-Usage in a Reel's render.py (see tools/voice_demo.py for a full example):
+The Edge voices are synthesized online. Cloud sessions usually cannot reach that host, so the lines are synthesized by
+the GitHub workflow .github/workflows/voiceover.yml instead and committed as small mp3 files next to the Reel:
+
+    reels/<date>-<slug>/voiceover.json      what to say (written by voice.request, commit + push it)
+    reels/<date>-<slug>/vo/<key>.mp3        one file per line (committed back by the workflow about a minute later)
+
+Usage in a Reel's render.py (full example: reels/2026-11-30-color-scale-heatmap/render.py):
 
     import voice
-    VO = {"01_hook": "All caps names? Fix them in one second.", "02_fix": "...", ...}   # scene name -> spoken line
-    SCENES = voice.fit_scenes(SCENES, VO)             # stretch a scene when its line needs more time
+    VO = {"01_hook": "Tablo mu, ısı haritası mı?", "02_fix": "...", ...}      # scene name -> spoken Turkish line
+    narrator = voice.pick_voice(f"{DATE}-{SLUG}")                             # female/male rotation
+    length = voice.pick_length(f"{DATE}-{SLUG}")                              # short/long rotation
+    voice.request(HERE, VO, narrator)       # writes voiceover.json, synthesizes directly when the network allows it;
+                                            # otherwise raises VoiceNotReady with the exact git steps (push, wait, pull)
+    SCENES = voice.fit_scenes(SCENES, VO, voice=narrator, max_total=voice.MAX_TOTAL[length])
     starts, total = scene_starts(SCENES)
     ...make the music track as usual -> music.wav
-    voice.mix(music_wav, voice.track(SCENES, VO), out_wav)    # ducks the music under the voice
+    voice.mix(music_wav, voice.track(SCENES, VO, voice=narrator), out_wav)    # ducks the music under the voice
     render_all(SCENES, work, mp4, out_wav)
 
-Write lines the way they are SPOKEN ("equals PROPER", "Control Shift V"), not the way they are typed.
-python3 lib/voice.py "Some text" out.wav [voice]   -> quick audition of a line
+Write lines the way they are SPOKEN ("eşittir EĞER", "Kontrol Shift V", "A iki"), not the way they are typed.
+python3 lib/voice.py "Bir cümle" out.wav [voice]   -> quick audition of a line (needs network access to the voice service)
 """
-import os, sys, hashlib, wave, urllib.request
+import os, sys, json, glob, hashlib, wave, subprocess, tempfile, urllib.request
 import numpy as np
 
 SR = 44100                       # same as lib/music_clean.py
-VOICE = "af_heart"               # default: warm American English female. Male alternative: "am_michael"
-SPEED = 1.08                     # slightly brisk, Reel pacing; keep within 1.0-1.15 or it stops sounding natural
-LEAD = 0.12                      # silence before a line inside its scene (the hook starts at 0.0)
-TAIL = 0.22                      # breathing room after a line before the next scene
+VOICE = "tr-TR-EmelNeural"       # default narrator (female). Male: "tr-TR-AhmetNeural"
+RATE = "-4%"                     # Edge voices: calm, unhurried (owner 2026-11-30: "hızlı hızlı anlatmasın"); keep within -10%..+0%
+SPEED = 1.08                     # Kokoro only (old English Reels)
+VO_DIRS = []                     # folders with synthesized lines (<key>.mp3); voice.request adds the Reel's vo/ folder
+LEAD = 0.30                      # silence before a line inside its scene (the hook starts at 0.0)
+TAIL = 0.70                      # breathing room after a line before the next scene (calm pacing, 2026-11-30)
 CACHE = os.path.expanduser("~/.cache/kokoro")
 BASE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
@@ -62,7 +73,7 @@ def _trim(x, thr=0.004, pad=0.02):
     return x[max(0, idx[0] - p): idx[-1] + p]
 
 
-VOICES = {"F": "af_heart", "M": "am_michael"}          # female / male narrator
+VOICES = {"F": "tr-TR-EmelNeural", "M": "tr-TR-AhmetNeural"}   # female / male narrator (Turkish)
 PATTERN = "FMFFMM"                                      # owner's request 2026-11-29: mixed, single days and pairs
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content", "voice_state.json")
 
@@ -83,7 +94,7 @@ def pick_voice(slug, state_path=STATE):
     return v
 
 
-LENGTH_PATTERN = "LSLSS"                                # owner's request 2026-11-29: mixed short and long Reels
+LENGTH_PATTERN = "L"                                    # owner 2026-11-30: every Reel long (35-60 s), calm; was "LSLSS"
 LENGTHS = {"L": "long", "S": "short"}                   # long = 35-60 s, short = 15-20 s (STYLE.md "Length mix")
 MAX_TOTAL = {"long": 60.0, "short": 22.0}               # pass to fit_scenes(max_total=...)
 MIN_TOTAL = {"long": 35.0, "short": 15.0}
@@ -106,16 +117,122 @@ def pick_length(slug, state_path=LENGTH_STATE):
     return v
 
 
-def say(text, voice=None, speed=None):
-    """One spoken line -> mono float array at SR (cached on disk by text/voice/speed)."""
-    voice, speed = voice or VOICE, speed or SPEED
+class VoiceNotReady(RuntimeError):
+    """The spoken lines are not synthesized yet and the voice service cannot be reached from here."""
+
+
+def is_edge(voice): return "Neural" in voice            # Edge voice names look like tr-TR-EmelNeural
+
+
+def line_key(text, voice, rate=None):
+    return hashlib.sha1(f"{voice}|{rate or RATE}|{text}".encode()).hexdigest()[:16]
+
+
+def synth_file(text, voice, path, rate=None):
+    """One line -> mp3 at `path` with the Edge voice (needs network; raises on failure)."""
+    import asyncio, edge_tts
+    tmp = path + ".part"
+    try:
+        asyncio.run(edge_tts.Communicate(text, voice, rate=rate or RATE).save(tmp))
+        if os.path.getsize(tmp) < 2000: raise RuntimeError(f"voice service returned no audio for: {text!r}")
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp): os.remove(tmp)
+
+
+def _find(key):
+    for d in VO_DIRS + [os.path.join(CACHE, "edge")]:
+        p = os.path.join(d, key + ".mp3")
+        if os.path.exists(p): return p
+
+
+def build(reel_dir, direct=True):
+    """Synthesize every line of reel_dir/voiceover.json that has no mp3 yet into reel_dir/vo/. Returns the missing
+    (scene, text) pairs: empty = all there. Used by voice.request and by tools/synth_voice.py (the GitHub workflow)."""
+    with open(os.path.join(reel_dir, "voiceover.json"), encoding="utf-8") as f: spec = json.load(f)
+    vo_dir = os.path.join(reel_dir, "vo"); os.makedirs(vo_dir, exist_ok=True)
+    voices = spec["voice"] if isinstance(spec["voice"], list) else [spec["voice"]]
+    missing, keep = [], set()
+    for v in voices:
+        for name, text in spec["lines"].items():
+            key = line_key(text, v, spec.get("rate")); keep.add(key + ".mp3")
+            p = os.path.join(vo_dir, key + ".mp3")
+            if os.path.exists(p): continue
+            if direct:
+                try: synth_file(text, v, p, spec.get("rate")); continue
+                except Exception as e: print(f"voice: could not synthesize {name} directly ({type(e).__name__})", flush=True); direct = False
+            missing.append((name, text))
+    if not missing:                                       # drop files of lines that were rewritten
+        for f in os.listdir(vo_dir):
+            if f.endswith(".mp3") and f not in keep: os.remove(os.path.join(vo_dir, f))
+    return missing
+
+
+def request(reel_dir, vo, voice=None, rate=None):
+    """Make sure every line of `vo` is synthesized for this Reel. Writes reel_dir/voiceover.json, then tries the voice
+    service directly; when it cannot be reached raises VoiceNotReady: commit + push voiceover.json, wait for the
+    "Voice-over" GitHub workflow to commit reel_dir/vo/*.mp3 (about a minute), `git pull`, run again."""
+    voice = voice or VOICE
+    spec = {"voice": voice, "rate": rate or RATE, "lines": {k: v for k, v in vo.items() if v}}
+    p = os.path.join(reel_dir, "voiceover.json")
+    old = None
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f: old = json.load(f)
+    if old != spec:
+        with open(p, "w", encoding="utf-8") as f: json.dump(spec, f, ensure_ascii=False, indent=1); f.write("\n")
+    vo_dir = os.path.join(reel_dir, "vo")
+    if vo_dir not in VO_DIRS: VO_DIRS.insert(0, vo_dir)
+    missing = build(reel_dir)
+    if missing:
+        rel = os.path.relpath(reel_dir, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        raise VoiceNotReady(
+            f"{len(missing)} spoken line(s) are not synthesized yet and the voice service is not reachable from here.\n"
+            f"  git add {rel}/voiceover.json && git commit -m 'Voiceover lines' && git push\n"
+            f"  wait until the 'Voice-over' GitHub workflow commits {rel}/vo/*.mp3 (check with `git pull` every 20 s, up to 5 min)\n"
+            f"  then run this script again. Missing: {[n for n, _ in missing]}")
+
+
+def _decode(path):
+    """mp3 -> mono float array at SR (ffmpeg)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f64le", "-ac", "1", "-ar", str(SR), "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float64).copy()
+
+
+def _fade(x):
+    n = int(0.01 * SR)                                   # 10 ms fades, no clicks
+    x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+    return x
+
+
+_MEM = {}
+
+
+def say(text, voice=None, speed=None, rate=None):
+    """One spoken line -> mono float array at SR. Edge (Turkish) voices: read from the Reel's vo/ folder or synthesize
+    online. Kokoro voices (old English Reels): generated offline as before."""
+    voice = voice or VOICE
+    if not is_edge(voice): return _say_kokoro(text, voice, speed)
+    key = line_key(text, voice, rate)
+    if key in _MEM: return _MEM[key]
+    p = _find(key)
+    if p is None:
+        p = os.path.join(CACHE, "edge", key + ".mp3"); os.makedirs(os.path.dirname(p), exist_ok=True)
+        try: synth_file(text, voice, p, rate)
+        except Exception as e:
+            raise VoiceNotReady(f"no audio for {text!r} ({voice}) and the voice service is not reachable "
+                                f"({type(e).__name__}); call voice.request(reel_dir, VO, narrator) first") from e
+    _MEM[key] = _fade(_trim(_decode(p)))
+    return _MEM[key]
+
+
+def _say_kokoro(text, voice, speed=None):
+    speed = speed or SPEED
     key = hashlib.sha1(f"{voice}|{speed}|{text}".encode()).hexdigest()[:16]
     p = os.path.join(CACHE, "lines", key + ".npy")
     if os.path.exists(p): return np.load(p)
     x, sr = _model().create(text, voice=voice, speed=speed, lang="en-us")
-    x = _trim(_resample(np.asarray(x, dtype=np.float64), sr))
-    n = int(0.01 * SR)                                   # 10 ms fades, no clicks
-    x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+    x = _fade(_trim(_resample(np.asarray(x, dtype=np.float64), sr)))
     os.makedirs(os.path.dirname(p), exist_ok=True); np.save(p, x)
     return x
 

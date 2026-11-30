@@ -1,7 +1,10 @@
 """Worked example of a Reel with a spoken voiceover (lib/voice.py): the 2026-11-28 proper-case-names Reel, re-rendered
 with the same pictures and music plus a natural voice explaining each step. The published mp4 is not touched.
 
-python3 tools/voice_demo.py [voice] [out.mp4]   -> samples/proper-case-names-voice.mp4 (default voice: voice.VOICE)
+LEGACY (English, Kokoro voices af_heart / am_michael, needs `pip install kokoro-onnx`). Turkish Reels: see
+reels/2026-11-30-color-scale-heatmap/render.py.
+
+python3 tools/voice_demo.py [voice] [out.mp4]   -> samples/proper-case-names-voice.mp4 (default voice: af_heart)
 
 To voice a new Reel, copy the VO dict and the four voice lines of main() into the day's render.py.
 Rules for the lines are in STYLE.md ("Voiceover").
@@ -28,7 +31,7 @@ VO = {
     "07_outro":  "Formula, or retype by hand? Tell me in the comments.",
 }
 
-def main(vname=None, out=None):
+def main(vname="af_heart", out=None):
     out = out or os.path.join(ROOT, "samples", "proper-case-names-voice.mp4")
     work = os.path.join(HERE, "work"); os.makedirs(work, exist_ok=True); os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     kw = {"voice": vname} if vname else {}
