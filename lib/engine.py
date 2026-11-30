@@ -311,9 +311,10 @@ def shake(frame, t, t0, dur=0.25, amp=14):
     out = Image.new("RGBA", (W, H), NAVY + (255,)); out.alpha_composite(frame, (dx, 0))
     return out
 
-def outro(t, handle="@cellbycell1", line1="Save this for", line2="your next spreadsheet!", question=None):
+def outro(t, handle="@cellbycell1", line1="Kaydet,", line2="lazım olunca aç!", question=None,
+          answer="Cevabını yorumlara yaz", follow="Takip et: {handle}"):
     """question: optional short either/or comment prompt (same as the caption's) shown above the card,
-    e.g. "By hand or formula?"; a drawn comment arrow points down to the comments. No emoji drawn."""
+    e.g. "Elle mi, formülle mi?". Texts are Turkish by default (account language since 2026-11-30). No emoji drawn."""
     base = background()
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     if question:
@@ -321,7 +322,7 @@ def outro(t, handle="@cellbycell1", line1="Save this for", line2="your next spre
         fq = fit_font("Bold", question, W - 200, 84, 50)
         qy = 400 + (1 - qa) * 30
         d.text((W / 2, qy), question, font=fq, fill=rgba(WHITE, qa), anchor="mm", stroke_width=6, stroke_fill=NAVY)
-        d.text((W / 2, qy + fq.size * 0.5 + 40), "Answer in the comments", font=F("Medium", 40),
+        d.text((W / 2, qy + fq.size * 0.5 + 40), answer, font=F("Medium", 40),
                fill=rgba(AMBER, qa), anchor="mm")
     p = ease(seg(t, 0.05, 0.5))
     top = 560 + (1 - p) * 60
@@ -333,7 +334,7 @@ def outro(t, handle="@cellbycell1", line1="Save this for", line2="your next spre
     d.text((W / 2, top + 380), line2, font=F("Bold", 64), fill=rgba(NAVY, a), anchor="mm")
     q = ease(seg(t, 0.8, 1.3))
     d.rounded_rectangle([W / 2 - 300, top + 480, W / 2 + 300, top + 590], 55, fill=rgba(NAVY, q))
-    d.text((W / 2, top + 535), f"Follow {handle}", font=F("Bold", 44), fill=rgba(WHITE, q), anchor="mm")
+    d.text((W / 2, top + 535), follow.format(handle=handle), font=F("Bold", 44), fill=rgba(WHITE, q), anchor="mm")
     base.alpha_composite(lay)
     return base
 

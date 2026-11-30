@@ -7,6 +7,7 @@ on:
     paths:
       - "reels/**/voiceover.json"
       - "samples/**/voiceover.json"
+      - ".github/workflows/voiceover.yml"
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reels/*/vo samples/*/vo 2>/dev/null || true
+          for d in reels/*/vo samples/*/vo; do [ -d "$d" ] && git add "$d"; done
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Voice-over audio (generated)"
           git pull --rebase origin "${GITHUB_REF_NAME}"

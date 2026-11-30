@@ -132,9 +132,12 @@ def synth_file(text, voice, path, rate=None):
     """One line -> mp3 at `path` with the Edge voice (needs network; raises on failure)."""
     import asyncio, edge_tts
     tmp = path + ".part"
-    asyncio.run(edge_tts.Communicate(text, voice, rate=rate or RATE).save(tmp))
-    if os.path.getsize(tmp) < 2000: raise RuntimeError(f"voice service returned no audio for: {text!r}")
-    os.replace(tmp, path)
+    try:
+        asyncio.run(edge_tts.Communicate(text, voice, rate=rate or RATE).save(tmp))
+        if os.path.getsize(tmp) < 2000: raise RuntimeError(f"voice service returned no audio for: {text!r}")
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp): os.remove(tmp)
 
 
 def _find(key):
