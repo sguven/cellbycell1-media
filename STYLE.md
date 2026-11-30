@@ -37,10 +37,11 @@ Roughly 3 formula + 2 shortcut/productivity + 1 data-cleaning + 1 visual (format
 The plan lives in `content/calendar.csv`; every post is logged in `content/posted.csv`.
 When the calendar runs out, add the next 4 weeks of topics (same mix, no repeats of `posted.csv`) and commit them.
 
-## Posting times
-The scheduled tasks still fire at the old US Eastern times: Mon ~14:30 · Tue–Thu ~13:00 · Fri–Sat ~12:30 · Sun ~17:00 ET,
-which is 20:30–22:30 in Türkiye on weekdays (fine for a Turkish audience) but about 01:00 on the night from Sunday to
-Monday. Moving the times is the owner's call; the Reel's date stays the America/New_York date used by the tasks.
+## Posting times (Türkiye prime time, owner's request 2026-11-30)
+The scheduled tasks start at these Europe/Istanbul times; rendering takes ~10–20 min, so the Reel goes live around
+20:30–21:15, inside the Turkish evening peak (roughly 19:00–22:00):
+Mon–Thu 20:23 · Fri–Sat 20:47 · Sun 20:13 (the Sunday task also does the weekly review).
+The Reel's date is still the America/New_York date (the same calendar day at those hours).
 
 ## Video spec
 - 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, **always long (35–60 s) with a calm voiceover** (owner's request 2026-11-30; see "Format: striking hook, calm explanation").
