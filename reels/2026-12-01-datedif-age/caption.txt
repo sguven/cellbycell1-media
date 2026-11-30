@@ -1,0 +1,13 @@
+Mehmet kaç yaşında: 29 mu, 30 mu? Doğum tarihinden yaşı tek formülle hesapla 👇
+
+🟩 Excel: =ETARİHLİ(B2;BUGÜN();"Y")
+🟦 Google E-Tablolar: =DATEDIF(B2;TODAY();"Y")
+B2 doğum tarihi, BUGÜN() bugünün tarihi, "Y" tam yıl demek. Formülü aşağı çek, herkesin yaşı gelsin.
+⚠️ En sık hata: gün farkını 365'e bölmek. Artık yıllar yüzünden doğum gününden bir gün önce yaş bir fazla çıkar.
+🔊 Sesi aç: adım adım anlatıyorum.
+
+Sen yaşı nasıl hesaplıyordun? Yorumlara yaz 👇
+
+Kaydet, lazım olunca aç 📌 Her gün bir Excel ve Google E-Tablolar ipucu için @cellbycell1'i takip et.
+
+#cellbycell1 #exceldersleri #excelipuçları #excelformülleri #googletablolar
