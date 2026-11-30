@@ -139,6 +139,33 @@ Reference implementation: `reels/2026-11-29-if-and-or/render.py`.
 
 ## Voiceover / Seslendirme (Turkish from 2026-11-30: "ses de Türkçe olsun, doğal")
 Every new Reel has a natural spoken Turkish voice that explains each step over the music. On-screen text stays (most people watch muted).
+
+### Konuşma metni: doğal ve sade (owner's request 2026-11-30: "konuşmalarda kullanılacak scriptleri doğal ve sade yap")
+Voices stay `tr-TR-EmelNeural` / `tr-TR-AhmetNeural` (owner tried newer voices and chose to keep these). What changes is the
+text: write the `VO` lines the way a friend would explain it next to you at the desk. Rules:
+- **Konuşma dili, "sen" diliyle.** Gündelik kelimeler: "seç", "tıkla", "bak", "gel". Resmi ya da yazı dili yok.
+- **Bir cümle, bir fikir.** 4–12 kelime. Cümle fiille bitsin. Virgülle uzayan zincirler yerine iki kısa cümle.
+- **Menü yolunu eylemle söyle,** kelime listesi gibi değil: "Giriş sekmesine gel, Koşullu Biçimlendirme'ye tıkla." Menü
+  adları ekrandaki gibi kalır, ama aynı adı bir sahnede bir kez söyle.
+- **Çeviri kokan kalıplar yok:** "bu sayede", "...yapmanın en iyi yolu", "...kullanarak", "...olarak", "gerçekleştir",
+  "ilgili", "mevcut", "işlem", "oldukça", "kolaylıkla". İngilizceden kalma devrik yapılar yok.
+- **Jargon az:** "aralık" yerine "hücreler", "veri kümesi" yerine "tablo". Bir terim şartsa bir kez söyle ve hemen ne
+  işe yaradığını ekle.
+- **Zorlama yok:** "Sona kadar kal", "inanılmaz", "hayatını değiştirecek", ünlem yağmuru yok. Merak, sakin bir cümleyle
+  kurulur: "Sonda bir de sık yapılan hatayı göstereceğim."
+- **Formülü harf harf okuma,** sayıları yazıyla yaz: "EĞER formülünü yaz", "yetmiş ve üstü".
+- **Sesli okuma testi:** her cümleyi yüksek sesle okuyormuş gibi düşün. Nefes almadan rahat çıkmıyorsa böl. Ekranda
+  yazan cümleyi aynen tekrar etme, onu kendi cümlenle anlat.
+
+Önce / sonra (from the first two Turkish Reels, 2026-11-30):
+
+| Önce (kaçın) | Sonra (böyle yaz) |
+|---|---|
+| Giriş sekmesinde Koşullu Biçimlendirme, sonra Renk Ölçekleri. | Giriş sekmesine gel. Koşullu Biçimlendirme'ye tıkla, Renk Ölçekleri'ni seç. |
+| En sık hata: toplam satırını da seçmek. Yeşili toplamlar kapar. | Çoğu kişi toplam satırını da seçiyor. O zaman yeşil hep toplamlara gidiyor. |
+| Üç adımda ısı haritası. Sona kadar kal, bir de hata göstereceğim. | Üç adımda yapıyoruz. Sonda da sık yapılan bir hatayı göstereceğim. |
+| Önce her dolu satırda hep dolu olan bir sütunu seç. Burada Ad sütunu. | Önce hiç boş kalmayan bir sütunu seç. Mesela Ad sütunu. |
+| Tek boş hücresi olan satır da gider. Zeynep silindi! | Bir hücresi boş olan satır da silinir. Bak, Zeynep gitti. |
 - **Engine:** Microsoft Edge neural voices through the free `edge-tts` package (no account, no API key), in `lib/voice.py`.
   Kokoro (the English voice until 2026-11-29) cannot speak Turkish and is kept only for re-rendering old Reels.
   **Two narrators, mixed (owner's request 2026-11-29, unchanged):** `tr-TR-EmelNeural` (female) and `tr-TR-AhmetNeural`
