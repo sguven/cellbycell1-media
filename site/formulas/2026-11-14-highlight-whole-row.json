@@ -1,0 +1,72 @@
+{
+ "slug": "highlight-whole-row",
+ "date": "2026-11-14",
+ "category": "visual",
+ "title": "Tek hücreyi değil, tüm satırı boya",
+ "summary": "Koşullu biçimlendirmede özel formül kullanırsan koşul sağlandığında satırın tamamı renklenir. Sır, sütunu sabitleyen $ işaretinde.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=$D2>70000",
+   "label": "Maaşı 70.000'den büyük olan satırlar",
+   "note": "$ D sütununu sabitler, 2 serbest kalır: her satır kendi maaşına bakar."
+  },
+  {
+   "kind": "formula",
+   "en": "=$B2=\"Satış\"",
+   "label": "Metinle: tüm Satış satırları"
+  }
+ ],
+ "steps": [
+  "Tabloyu seç (A2:D5).",
+  "Excel: Giriş > Koşullu Biçimlendirme > Yeni Kural > Biçimlendirilecek hücreleri belirlemek için formül kullan. E-Tablolar: Biçim > Koşullu biçimlendirme > Özel formül.",
+  "Formülü yapıştır ve bir dolgu rengi seç."
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Departman",
+   "Şehir",
+   "Maaş (₺)"
+  ],
+  "rows": [
+   [
+    "Ali",
+    "Satış",
+    "İstanbul",
+    "65.000"
+   ],
+   [
+    "Elif",
+    "İK",
+    "Ankara",
+    "82.000"
+   ],
+   [
+    "Can",
+    "Satış",
+    "İzmir",
+    "71.500"
+   ],
+   [
+    "Deniz",
+    "Finans",
+    "Bursa",
+    "58.000"
+   ]
+  ],
+  "result": "**Elif** ve **Can** satırlarının tamamı boyanır."
+ },
+ "pitfall": "$ işaretini unutursan başvuru sağa kayar ve yalnızca bir sütun boyanır.",
+ "works_in": "Tüm Excel sürümleri ve Google E-Tablolar.",
+ "tags": [
+  "koşullu biçimlendirme",
+  "satır boya",
+  "renklendir",
+  "conditional formatting"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/Dfuvft2lWqG/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-14-highlight-whole-row/highlight-whole-row.mp4"
+ }
+}

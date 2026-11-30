@@ -1,0 +1,75 @@
+{
+ "slug": "xlookup-vs-vlookup",
+ "date": "2026-11-05",
+ "category": "formula",
+ "title": "DÜŞEYARA yerine ÇAPRAZARA",
+ "summary": "ÇAPRAZARA bir değeri arar ve aynı satırdaki başka bir sütunu getirir. DÜŞEYARA'dan farkı: sola da bakabilir, sütun eklenince bozulmaz ve varsayılan olarak tam eşleşme arar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=XLOOKUP(\"S-03\",C2:C6,A2:A6,\"Bulunamadı\")",
+   "label": "Ara ve getir (sola da bakar)",
+   "note": "Sırası: aranan değer, aranacak sütun, getirilecek sütun, bulunamazsa yazılacak metin."
+  },
+  {
+   "kind": "formula",
+   "en": "=VLOOKUP(\"Silgi\",A2:C6,2,FALSE)",
+   "label": "Eski yöntem: DÜŞEYARA",
+   "note": "Aranan sütun tablonun en solunda olmak zorunda; 2 = tablonun 2. sütununu getir."
+  }
+ ],
+ "steps": [
+  "Aranacak değeri yaz (burada ürün kodu `S-03`).",
+  "Kodların olduğu sütunu seç: `C2:C6`.",
+  "Sonucun geleceği sütunu seç: `A2:A6`. Kod sütunu sağda olsa bile çalışır.",
+  "İstersen 4. bağımsız değişkene `\"Bulunamadı\"` yaz; kod yoksa #YOK yerine bu görünür."
+ ],
+ "example": {
+  "headers": [
+   "Ürün",
+   "Stok",
+   "Kod"
+  ],
+  "rows": [
+   [
+    "Kalem",
+    "120",
+    "K-01"
+   ],
+   [
+    "Defter",
+    "45",
+    "D-02"
+   ],
+   [
+    "Silgi",
+    "300",
+    "S-03"
+   ],
+   [
+    "Cetvel",
+    "80",
+    "C-04"
+   ],
+   [
+    "Makas",
+    "25",
+    "M-05"
+   ]
+  ],
+  "result": "ÇAPRAZARA → **Silgi** · DÜŞEYARA → **300**"
+ },
+ "pitfall": "DÜŞEYARA'da son bağımsız değişkeni (YANLIŞ) unutursan yaklaşık eşleşme yapar ve hata vermeden yanlış sonuç getirebilir.",
+ "works_in": "ÇAPRAZARA: Excel 365, Excel 2021 ve sonrası, Google E-Tablolar. DÜŞEYARA: tüm sürümler.",
+ "tags": [
+  "vlookup",
+  "xlookup",
+  "arama",
+  "bul",
+  "eşleştir"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfYfl3Rma4N/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-05-xlookup-vs-vlookup/xlookup-vs-vlookup.mp4"
+ }
+}

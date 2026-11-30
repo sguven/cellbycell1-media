@@ -1,0 +1,70 @@
+{
+ "slug": "split-full-names",
+ "date": "2026-11-22",
+ "category": "cleaning",
+ "title": "Ad soyadı iki sütuna ayır",
+ "summary": "İsimleri elle bölme. Excel'de bir örnek yaz, Hızlı Doldurma gerisini tamamlasın; E-Tablolar'da tek formül yeter.",
+ "items": [
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + E",
+   "variant": "Excel: Hızlı Doldurma",
+   "label": "Excel: örnekle doldur",
+   "note": "İlk satıra adı elle yaz, alttaki hücrede Ctrl + E'ye bas. Soyadı için aynısını yap."
+  },
+  {
+   "kind": "formula",
+   "en": "=TEXTSPLIT(A2,\" \")",
+   "label": "Excel 365 formülü",
+   "app": "excel"
+  },
+  {
+   "kind": "formula",
+   "en": "=SPLIT(A2,\" \")",
+   "label": "E-Tablolar formülü",
+   "app": "sheets"
+  }
+ ],
+ "example": {
+  "headers": [
+   "Ad soyad",
+   "Ad",
+   "Soyad"
+  ],
+  "rows": [
+   [
+    "Ayşe Yılmaz",
+    "Ayşe",
+    "Yılmaz"
+   ],
+   [
+    "Mehmet Kaya",
+    "Mehmet",
+    "Kaya"
+   ],
+   [
+    "Elif Demir",
+    "Elif",
+    "Demir"
+   ]
+  ],
+  "result": "Bir boşluk → iki sütun",
+  "highlight_cols": [
+   1,
+   2
+  ]
+ },
+ "pitfall": "İkinci adı olanlarda formül üçüncü bir sütun daha açar.",
+ "works_in": "Hızlı Doldurma: Excel 2016+ / Microsoft 365. METİNBÖL: Excel 365. SPLIT: Google E-Tablolar.",
+ "tags": [
+  "ad soyad ayır",
+  "split",
+  "textsplit",
+  "hızlı doldurma",
+  "flash fill"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgD1KC6nEWv/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-22-split-full-names/split-full-names.mp4"
+ }
+}

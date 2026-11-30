@@ -1,0 +1,96 @@
+{
+ "slug": "delete-blank-rows",
+ "date": "2026-11-30",
+ "category": "cleaning",
+ "title": "Boş satırları tek seferde sil",
+ "summary": "Tablonda boş satırlar mı var? Tek tek silme: hep dolu olan bir sütundaki boş hücreleri bul ve tüm satırlarını tek seferde sil.",
+ "items": [
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + G",
+   "variant": "Excel: Git penceresi",
+   "label": "Excel",
+   "note": "Pencerede Özel'e tıkla, boş hücreler seçeneğini işaretle, Tamam'a bas."
+  },
+  {
+   "kind": "menu",
+   "text": "Sağ tık > Sil > Tüm satır",
+   "variant": "Excel: seçili boş hücrelerin satırlarını sil"
+  },
+  {
+   "kind": "menu",
+   "text": "Veri > Filtre oluştur",
+   "variant": "Google E-Tablolar menü yolu",
+   "label": "Google E-Tablolar",
+   "note": "Sütunun filtresinden yalnızca boşları göster, satırları sil, sonra filtreyi kaldır."
+  }
+ ],
+ "steps": [
+  "Ad gibi her dolu satırda mutlaka dolu olan TEK bir sütunu seç.",
+  "Ctrl + G > Özel > boş hücreler > Tamam: yalnızca o sütundaki boş hücreler seçilir.",
+  "Seçime sağ tıkla, Sil > Tüm satır."
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Şehir",
+   "Tutar"
+  ],
+  "rows": [
+   [
+    "Ayşe",
+    "Ankara",
+    "120"
+   ],
+   [
+    "",
+    "",
+    ""
+   ],
+   [
+    "Mehmet",
+    "İzmir",
+    "85"
+   ],
+   [
+    "Zeynep",
+    "Bursa",
+    ""
+   ],
+   [
+    "",
+    "",
+    ""
+   ],
+   [
+    "Can",
+    "Antalya",
+    "240"
+   ],
+   [
+    "",
+    "",
+    ""
+   ],
+   [
+    "Elif",
+    "Konya",
+    "60"
+   ]
+  ],
+  "result": "3 boş satır silinir, **Ayşe, Mehmet, Zeynep, Can, Elif** kalır."
+ },
+ "pitfall": "Bütün tabloyu seçme. O zaman tek bir hücresi boş olan dolu satır da silinir (örnekte Zeynep).",
+ "works_in": "Excel ve Google E-Tablolar.",
+ "tags": [
+  "boş satır",
+  "sil",
+  "blank rows",
+  "temizlik",
+  "git özel"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgYJzlqhwuv/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-30-delete-blank-rows/delete-blank-rows.mp4"
+ }
+}

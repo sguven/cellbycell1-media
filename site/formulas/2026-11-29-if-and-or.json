@@ -1,0 +1,77 @@
+{
+ "slug": "if-and-or",
+ "date": "2026-11-29",
+ "category": "formula",
+ "title": "EĞER + VE / YADA: sade anlatım",
+ "summary": "\"Kim geçti?\" sorusunu bütün liste için tek formülle cevapla. VE iki koşulun da doğru olmasını ister; YADA birinin doğru olması yeter.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=IF(AND(B2>=70,C2=\"Evet\"),\"Geçti\",\"Kaldı\")",
+   "label": "İki koşul da doğruysa: VE"
+  },
+  {
+   "kind": "formula",
+   "en": "=IF(OR(B2>=70,C2=\"Evet\"),\"Geçti\",\"Kaldı\")",
+   "label": "En az biri doğruysa: YADA"
+  }
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Puan",
+   "Ödev",
+   "VE sonucu",
+   "YADA sonucu"
+  ],
+  "rows": [
+   [
+    "Ali",
+    "82",
+    "Evet",
+    "Geçti",
+    "Geçti"
+   ],
+   [
+    "Elif",
+    "91",
+    "Hayır",
+    "Kaldı",
+    "Geçti"
+   ],
+   [
+    "Can",
+    "65",
+    "Evet",
+    "Kaldı",
+    "Geçti"
+   ],
+   [
+    "Deniz",
+    "58",
+    "Hayır",
+    "Kaldı",
+    "Kaldı"
+   ]
+  ],
+  "highlight_cols": [
+   3,
+   4
+  ]
+ },
+ "pitfall": "En sık hata VE'yi koşulların arasına yazmak. VE en başa gelir: VE(koşul1;koşul2).",
+ "works_in": "Excel ve Google E-Tablolar, aynı formül (E-Tablolar İngilizce adları kullanır).",
+ "tags": [
+  "if",
+  "and",
+  "or",
+  "eğer",
+  "ve",
+  "yada",
+  "koşul"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgV12-4JJ7c/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-29-if-and-or/if-and-or.mp4"
+ }
+}

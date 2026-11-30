@@ -1,0 +1,53 @@
+{
+ "slug": "percent-change",
+ "date": "2026-11-27",
+ "category": "formula",
+ "title": "Yüzde değişimi doğru hesapla",
+ "summary": "80 ₺ → 100 ₺: artış %20 mi, %25 mi? Doğrusu (yeni − eski) / eski = %25.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=(C2-B2)/B2",
+   "label": "(yeni − eski) / eski",
+   "note": "Sonucu yüzde biçiminde göster; eksi çıkarsa düşüş demektir."
+  }
+ ],
+ "example": {
+  "headers": [
+   "Ürün",
+   "Eski (₺)",
+   "Yeni (₺)",
+   "Değişim"
+  ],
+  "rows": [
+   [
+    "Kahve",
+    "80",
+    "100",
+    "%25"
+   ],
+   [
+    "Çay",
+    "50",
+    "45",
+    "-%10"
+   ]
+  ],
+  "result": "Kahve **%25** arttı, çay **%10** düştü.",
+  "highlight_cols": [
+   3
+  ]
+ },
+ "pitfall": "Yeni değere bölmek en sık yapılan hata: 20 / 100 = %20 yanlış sonuç verir.",
+ "works_in": "Excel ve Google E-Tablolar, aynı formül.",
+ "tags": [
+  "yüzde",
+  "artış",
+  "değişim",
+  "percent"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgQNnSaxN1e/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-27-percent-change/percent-change.mp4"
+ }
+}

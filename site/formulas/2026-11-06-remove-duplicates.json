@@ -1,0 +1,73 @@
+{
+ "slug": "remove-duplicates",
+ "date": "2026-11-06",
+ "category": "cleaning",
+ "title": "Yinelenen satırları 2 tıkla sil",
+ "summary": "Aynı kayıt iki kez girildiyse toplamların şişer. Menüden tek seferde silebilir ya da BENZERSİZ ile listenin temiz bir kopyasını çıkarabilirsin.",
+ "items": [
+  {
+   "kind": "menu",
+   "text": "Veri > Yinelenenleri Kaldır",
+   "variant": "Excel menü yolu",
+   "label": "Menüden sil"
+  },
+  {
+   "kind": "menu",
+   "text": "Veri > Veri temizleme > Yinelenenleri kaldır",
+   "variant": "Google E-Tablolar menü yolu"
+  },
+  {
+   "kind": "formula",
+   "en": "=UNIQUE(A2:A8)",
+   "label": "Orijinale dokunmadan: BENZERSİZ",
+   "note": "Her değeri bir kez, yeni bir sütuna listeler."
+  }
+ ],
+ "steps": [
+  "Tabloyu seç.",
+  "Excel'de Veri sekmesinde Yinelenenleri Kaldır'a tıkla, hangi sütunların karşılaştırılacağını işaretle.",
+  "Orijinal kalsın istiyorsan boş bir sütuna BENZERSİZ formülünü yaz."
+ ],
+ "example": {
+  "headers": [
+   "Müşteri"
+  ],
+  "rows": [
+   [
+    "Ayşe"
+   ],
+   [
+    "Mehmet"
+   ],
+   [
+    "Ayşe"
+   ],
+   [
+    "Can"
+   ],
+   [
+    "Mehmet"
+   ],
+   [
+    "Zeynep"
+   ],
+   [
+    "Can"
+   ]
+  ],
+  "result": "BENZERSİZ → **Ayşe, Mehmet, Can, Zeynep** (7 satırdan 4 benzersiz ad)"
+ },
+ "pitfall": "Yinelenenleri Kaldır satırları kalıcı olarak siler. Önce bir kopya al; Ctrl+Z (Mac'te Cmd+Z) geri alır.",
+ "works_in": "Menü: Excel (Windows ve Mac) ve Google E-Tablolar. BENZERSİZ: Excel 365 / 2021 ve sonrası, Google E-Tablolar.",
+ "tags": [
+  "unique",
+  "tekrar",
+  "çift kayıt",
+  "mükerrer",
+  "remove duplicates"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfaOv40mSFJ/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-06-remove-duplicates/remove-duplicates.mp4"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "slug": "ctrl-arrow-jump",
+ "date": "2026-11-11",
+ "category": "shortcut",
+ "title": "Verinin sonuna tek tuşla atla",
+ "summary": "Son satırı bulmak için kaydırma. Ctrl + ok tuşu, sütundaki son dolu hücreye tek seferde gider.",
+ "items": [
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + ↓",
+   "variant": "Son dolu hücreye atla",
+   "label": "Kısayollar"
+  },
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + Shift + ↓",
+   "variant": "Bulunduğun hücreden sona kadar seç"
+  }
+ ],
+ "steps": [
+  "Dört ok tuşuyla da çalışır: yukarı, aşağı, sağa, sola.",
+  "Mac'te Ctrl yerine Cmd kullan."
+ ],
+ "pitfall": "Arada boş bir hücre varsa atlama orada durur; devam etmek için tuşa tekrar bas.",
+ "works_in": "Excel ve Google E-Tablolar.",
+ "tags": [
+  "kısayol",
+  "son satır",
+  "seçim",
+  "ctrl"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfnFCcagcH8/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-11-ctrl-arrow-jump/ctrl-arrow-jump.mp4"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "slug": "trim-extra-spaces",
+ "date": "2026-11-13",
+ "category": "cleaning",
+ "title": "Arama neden #YOK veriyor? Gizli boşluklar",
+ "summary": "Ad tabloda duruyor ama arama #YOK veriyorsa suçlu genelde gizli boşluklardır. KIRP baştaki ve sondaki boşlukları siler, aradaki çift boşlukları teke indirir.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=TRIM(A2)",
+   "label": "Fazla boşlukları temizle"
+  },
+  {
+   "kind": "formula",
+   "en": "=LEN(A2)",
+   "label": "Kontrol: karakter sayısı",
+   "note": "Gördüğünden fazla karakter varsa fazla boşluk var demektir."
+  }
+ ],
+ "steps": [
+  "KIRP'ı yardımcı bir sütuna yaz ve aşağı doldur.",
+  "Aramayı temiz sütun üzerinden yap.",
+  "İstersen temiz sütunu kopyalayıp orijinalin üzerine değer olarak yapıştır."
+ ],
+ "example": {
+  "headers": [
+   "Ham veri",
+   "KIRP sonucu",
+   "UZUNLUK önce",
+   "UZUNLUK sonra"
+  ],
+  "rows": [
+   [
+    "\"  Ayşe   Kaya \"",
+    "Ayşe Kaya",
+    "14",
+    "9"
+   ]
+  ],
+  "result": "14 karakter → **9 karakter**"
+ },
+ "pitfall": "Web sayfalarından kopyalanan bölünemez boşlukları (bölünmez boşluk karakteri) KIRP silmez.",
+ "works_in": "Tüm Excel sürümleri ve Google E-Tablolar.",
+ "tags": [
+  "trim",
+  "boşluk",
+  "temizlik",
+  "len",
+  "#yok"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfsKvW3igbd/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-13-trim-extra-spaces/trim-extra-spaces.mp4"
+ }
+}

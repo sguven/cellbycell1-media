@@ -1,0 +1,65 @@
+{
+ "slug": "proper-case-names",
+ "date": "2026-11-28",
+ "category": "cleaning",
+ "title": "BÜYÜK HARFLİ isimleri düzelt",
+ "summary": "Listedeki isimler hep büyük harf mi? YAZIM.DÜZENİ her kelimenin ilk harfini büyük, kalanını küçük yapar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=PROPER(A2)",
+   "label": "İlk harfler büyük"
+  },
+  {
+   "kind": "formula",
+   "en": "=UPPER(A2)",
+   "label": "Hepsi büyük"
+  },
+  {
+   "kind": "formula",
+   "en": "=LOWER(A2)",
+   "label": "Hepsi küçük"
+  }
+ ],
+ "example": {
+  "headers": [
+   "Ham veri",
+   "YAZIM.DÜZENİ"
+  ],
+  "rows": [
+   [
+    "MEHMET ÖZTÜRK",
+    "Mehmet Öztürk"
+   ],
+   [
+    "CAN ŞAHAN",
+    "Can Şahan"
+   ],
+   [
+    "SELEN KOÇ",
+    "Selen Koç"
+   ]
+  ],
+  "highlight_cols": [
+   1
+  ]
+ },
+ "steps": [
+  "Formülü yardımcı sütuna yaz ve aşağı doldur.",
+  "Sonra değer olarak yapıştır: E-Tablolar'da Ctrl + Shift + V, Excel'de Ctrl + Alt + V > Değerler."
+ ],
+ "pitfall": "Türkçe I/ı ve İ/i harflerinde sonuç bilgisayarın dil ayarına göre değişebilir; özellikle bu harfleri içeren isimleri kontrol et.",
+ "works_in": "Excel ve Google E-Tablolar, aynı formül.",
+ "tags": [
+  "proper",
+  "büyük harf",
+  "küçük harf",
+  "upper",
+  "lower",
+  "isim düzelt"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgSygsgzrH5/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-28-proper-case-names/proper-case-names.mp4"
+ }
+}

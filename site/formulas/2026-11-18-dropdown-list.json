@@ -1,0 +1,42 @@
+{
+ "slug": "dropdown-list",
+ "date": "2026-11-18",
+ "category": "visual",
+ "title": "10 saniyede açılır liste yap",
+ "summary": "\"Bitti\" yazısını her seferinde elle yazma. Açılır listeyle herkes listeden seçer, yazım hep aynı olur ve filtreler doğru çalışır.",
+ "items": [
+  {
+   "kind": "menu",
+   "text": "Veri > Veri Doğrulama > İzin Verilen: Liste",
+   "variant": "Excel menü yolu",
+   "label": "Menü yolları"
+  },
+  {
+   "kind": "menu",
+   "text": "Ekle > Açılır liste",
+   "variant": "Google E-Tablolar menü yolu"
+  },
+  {
+   "kind": "text",
+   "text": "Bitti;Devam ediyor;Yapılacak",
+   "variant": "Excel Kaynak kutusu",
+   "note": "Türkçe Excel'de seçenekleri noktalı virgülle ayır."
+  }
+ ],
+ "steps": [
+  "Hücreleri seç.",
+  "Excel: Veri > Veri Doğrulama, İzin Verilen kutusunda Liste'yi seç, Kaynak'a seçenekleri yaz.",
+  "E-Tablolar: Ekle > Açılır liste; seçenekleri ekle, her birine renk verebilirsin."
+ ],
+ "works_in": "Excel 2016+, Microsoft 365 (Windows ve Mac) ve Google E-Tablolar.",
+ "tags": [
+  "açılır liste",
+  "dropdown",
+  "veri doğrulama",
+  "data validation"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/Df5GKtSEWs7/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-18-dropdown-list/dropdown-list.mp4"
+ }
+}

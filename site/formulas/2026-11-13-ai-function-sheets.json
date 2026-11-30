@@ -1,0 +1,39 @@
+{
+ "slug": "ai-function-sheets",
+ "date": "2026-11-13",
+ "category": "ai",
+ "title": "E-Tablolar'daki yapay zekâ formülü",
+ "summary": "Google E-Tablolar'daki AI işlevi, hücredeki metni senin yerine okur: yorumları etiketler, özetler, cevap taslağı yazar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=AI(\"Olumlu, olumsuz ya da nötr?\",A2)",
+   "label": "Yorumu etiketle",
+   "app": "sheets"
+  },
+  {
+   "kind": "formula",
+   "en": "=AI(\"5 kelimeyle özetle\",A2)",
+   "label": "Kısa özet",
+   "app": "sheets"
+  }
+ ],
+ "steps": [
+  "Formülü yaz, hücreyi seç ve Oluştur ve ekle düğmesine tıkla.",
+  "Sonra formülü aşağı doldurup her satırı etiketle.",
+  "İsteği değiştirerek başka işler yaptır: özet, kibar cevap, kategori."
+ ],
+ "pitfall": "Cevaplar yalnızca metin, kendiliğinden güncellenmez (Yenile'ye tıkla) ve yapay zekâ yanılabilir: sonuçları kontrol et.",
+ "works_in": "Bilgisayarda Google E-Tablolar, uygun bir Google Workspace ya da Google AI planıyla.",
+ "tags": [
+  "ai",
+  "yapay zeka",
+  "gemini",
+  "özet",
+  "duygu analizi"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DfsXqstAQeP/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-13-ai-function-sheets/ai-function-sheets.mp4"
+ }
+}

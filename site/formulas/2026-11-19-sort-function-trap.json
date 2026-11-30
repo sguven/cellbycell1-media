@@ -1,0 +1,65 @@
+{
+ "slug": "sort-function-trap",
+ "date": "2026-11-19",
+ "category": "formula",
+ "title": "SIRALA: büyükten küçüğe sıralamanın tuzağı",
+ "summary": "SIRALA formülü iki programda da var ama \"büyükten küçüğe\" farklı yazılır: Excel'de -1, E-Tablolar'da YANLIŞ (FALSE).",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=SORT(A2:B6,2,-1)",
+   "label": "Excel: 2. sütuna göre, büyükten küçüğe",
+   "app": "excel"
+  },
+  {
+   "kind": "formula",
+   "en": "=SORT(A2:B6,2,FALSE)",
+   "label": "E-Tablolar: aynı sonuç",
+   "app": "sheets"
+  }
+ ],
+ "steps": [
+  "Küçükten büyüğe için Excel'de 1, E-Tablolar'da TRUE yaz."
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Puan"
+  ],
+  "rows": [
+   [
+    "Ali",
+    "72"
+   ],
+   [
+    "Elif",
+    "95"
+   ],
+   [
+    "Can",
+    "64"
+   ],
+   [
+    "Deniz",
+    "88"
+   ],
+   [
+    "Ece",
+    "79"
+   ]
+  ],
+  "result": "→ **Elif 95, Deniz 88, Ece 79, Ali 72, Can 64**"
+ },
+ "pitfall": "E-Tablolar'da sütun ve sıra bağımsız değişkenlerini yazmak zorunlu.",
+ "works_in": "Excel 365 / 2021 / 2024 ve Google E-Tablolar.",
+ "tags": [
+  "sort",
+  "sırala",
+  "azalan",
+  "büyükten küçüğe"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/Df7qvnWDMtx/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-19-sort-function-trap/sort-function-trap.mp4"
+ }
+}

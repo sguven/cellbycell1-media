@@ -1,0 +1,75 @@
+{
+ "slug": "groupby-one-formula",
+ "date": "2026-11-25",
+ "category": "wow",
+ "title": "Tek formülle özet tablo (GRUPLAÖLÇÜT)",
+ "summary": "Pivot tablo kurmadan, tek formülle gruplayıp topla. Excel 365'teki GRUPLAÖLÇÜT her şehri bir kez yazar ve satışlarını toplar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=GROUPBY(A2:A9,B2:B9,SUM,,0,-2)",
+   "label": "Şehre göre topla, büyükten küçüğe",
+   "note": "A2:A9 = neye göre grupla · B2:B9 = ne toplanacak · TOPLA = nasıl birleştirilecek · 0 = toplam satırı yok · -2 = 2. sütuna göre büyükten küçüğe.",
+   "app": "excel"
+  },
+  {
+   "kind": "formula",
+   "en": "=QUERY(A1:B9,\"select A, sum(B) group by A order by sum(B) desc\",1)",
+   "label": "E-Tablolar karşılığı: QUERY",
+   "app": "sheets"
+  }
+ ],
+ "example": {
+  "headers": [
+   "Şehir",
+   "Satış (₺)"
+  ],
+  "rows": [
+   [
+    "İstanbul",
+    "500"
+   ],
+   [
+    "Ankara",
+    "320"
+   ],
+   [
+    "İzmir",
+    "200"
+   ],
+   [
+    "İstanbul",
+    "400"
+   ],
+   [
+    "Ankara",
+    "250"
+   ],
+   [
+    "Bursa",
+    "150"
+   ],
+   [
+    "İzmir",
+    "350"
+   ],
+   [
+    "İstanbul",
+    "100"
+   ]
+  ],
+  "result": "→ **İstanbul 1.000 · Ankara 570 · İzmir 550 · Bursa 150**"
+ },
+ "works_in": "Microsoft 365 için Excel. Google E-Tablolar: QUERY. Eski Excel sürümleri: Özet Tablo.",
+ "tags": [
+  "groupby",
+  "pivot",
+  "özet tablo",
+  "grupla",
+  "query"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgLHsv3u3hX/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-11-25-groupby-one-formula/groupby-one-formula.mp4"
+ }
+}
