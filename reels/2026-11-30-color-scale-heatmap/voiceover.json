@@ -1,11 +1,15 @@
 {
  "voice": "tr-TR-AhmetNeural",
- "rate": "+6%",
+ "rate": "-4%",
  "lines": {
-  "01_hook": "Bu rakam yığınını ısı haritasına çevir.",
-  "02_fix": "Sayıları seç. Giriş, Koşullu Biçimlendirme, Renk Ölçekleri.",
-  "03_result": "En yüksek yeşil, en düşük kırmızı. Sorun ortada.",
-  "04_sheets": "Google E-Tablolar'da Biçim menüsünden Renk skalası'nı seç.",
-  "05_outro": "Excel mi, E-Tablolar mı? Yorumlara yaz."
+  "01_hook": "Hangi ay battı? Tek bakışta gör.",
+  "02_road": "Üç adımda bir ısı haritası yapacağız. Sona kadar kal, en sık yapılan hatayı da göstereceğim.",
+  "03_select": "Önce sadece sayıları seç. Başlıkları ve ay adlarını dışarıda bırak.",
+  "04_menu": "Sonra Giriş sekmesine gel. Koşullu Biçimlendirme'yi aç, Renk Ölçekleri'nden yeşil, sarı, kırmızıyı seç.",
+  "05_read": "Şimdi tabloya bak. En yüksek satış yeşil, en düşük kırmızı. Nisan'da Bursa'nın düştüğünü hemen görüyorsun.",
+  "06_sheets": "Google E-Tablolar'da da aynısı var. Biçim menüsünden Koşullu biçimlendirme, sonra Renk skalası.",
+  "07_mistake": "En sık yapılan hata şu: toplam satırını da seçmek. Yeşili toplamlar kapar, en iyi ay bile sarı kalır.",
+  "08_recap": "Kısaca: sayıları seç, renk ölçeğini uygula, toplamı dışarıda bırak.",
+  "09_outro": "Sen hangisini kullanıyorsun, Excel mi, E-Tablolar mı? Yorumlara yaz."
  }
 }

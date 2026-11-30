@@ -32,11 +32,11 @@ import numpy as np
 
 SR = 44100                       # same as lib/music_clean.py
 VOICE = "tr-TR-EmelNeural"       # default narrator (female). Male: "tr-TR-AhmetNeural"
-RATE = "+6%"                     # Edge voices: slightly brisk, Reel pacing; keep within +0%..+12% or it stops sounding natural
+RATE = "-4%"                     # Edge voices: calm, unhurried (owner 2026-11-30: "hızlı hızlı anlatmasın"); keep within -10%..+0%
 SPEED = 1.08                     # Kokoro only (old English Reels)
 VO_DIRS = []                     # folders with synthesized lines (<key>.mp3); voice.request adds the Reel's vo/ folder
-LEAD = 0.12                      # silence before a line inside its scene (the hook starts at 0.0)
-TAIL = 0.22                      # breathing room after a line before the next scene
+LEAD = 0.30                      # silence before a line inside its scene (the hook starts at 0.0)
+TAIL = 0.70                      # breathing room after a line before the next scene (calm pacing, 2026-11-30)
 CACHE = os.path.expanduser("~/.cache/kokoro")
 BASE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
@@ -94,7 +94,7 @@ def pick_voice(slug, state_path=STATE):
     return v
 
 
-LENGTH_PATTERN = "LSLSS"                                # owner's request 2026-11-29: mixed short and long Reels
+LENGTH_PATTERN = "L"                                    # owner 2026-11-30: every Reel long (35-60 s), calm; was "LSLSS"
 LENGTHS = {"L": "long", "S": "short"}                   # long = 35-60 s, short = 15-20 s (STYLE.md "Length mix")
 MAX_TOTAL = {"long": 60.0, "short": 22.0}               # pass to fit_scenes(max_total=...)
 MIN_TOTAL = {"long": 35.0, "short": 15.0}
