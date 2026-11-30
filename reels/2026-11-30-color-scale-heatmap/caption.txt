@@ -1,8 +1,8 @@
-Rakam yığınına bakıp hiçbir şey göremiyor musun? 3 tıkla ısı haritası yap 👇
+Hangi ay battı? Tabloyu ısı haritasına çevir, tek bakışta gör 👇
 
 🟩 Excel: sayıları seç → Giriş → Koşullu Biçimlendirme → Renk Ölçekleri
 🟦 Google E-Tablolar: Biçim → Koşullu biçimlendirme → Renk skalası
-🔥 En yüksek değer yeşil, en düşük kırmızı olur. Sorunlu ay kendini ele verir.
+⚠️ En sık hata: Toplam satırını da seçmek. Yeşili toplamlar kapar, en iyi ay bile sarı kalır.
 🔊 Sesi aç: adım adım anlatıyorum.
 
 Excel ve Google E-Tablolar'da çalışır.
