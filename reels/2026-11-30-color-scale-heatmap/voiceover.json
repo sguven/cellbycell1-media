@@ -2,14 +2,14 @@
  "voice": "tr-TR-AhmetNeural",
  "rate": "-4%",
  "lines": {
-  "01_hook": "Hangi ay battı? Tek bakışta gör.",
-  "02_road": "Üç adımda bir ısı haritası yapacağız. Sona kadar kal, en sık yapılan hatayı da göstereceğim.",
-  "03_select": "Önce sadece sayıları seç. Başlıkları ve ay adlarını dışarıda bırak.",
-  "04_menu": "Sonra Giriş sekmesine gel. Koşullu Biçimlendirme'yi aç, Renk Ölçekleri'nden yeşil, sarı, kırmızıyı seç.",
-  "05_read": "Şimdi tabloya bak. En yüksek satış yeşil, en düşük kırmızı. Nisan'da Bursa'nın düştüğünü hemen görüyorsun.",
-  "06_sheets": "Google E-Tablolar'da da aynısı var. Biçim menüsünden Koşullu biçimlendirme, sonra Renk skalası.",
-  "07_mistake": "En sık yapılan hata şu: toplam satırını da seçmek. Yeşili toplamlar kapar, en iyi ay bile sarı kalır.",
+  "01_hook": "Hangi ay battı? Hemen gör.",
+  "02_road": "Üç adımda ısı haritası. Sona kadar kal, bir de hata göstereceğim.",
+  "03_select": "Önce sadece sayıları seç. Başlıklar dışarıda kalsın.",
+  "04_menu": "Giriş sekmesinde Koşullu Biçimlendirme, sonra Renk Ölçekleri.",
+  "05_read": "En yüksek satış yeşil, en düşük kırmızı. Nisan'da Bursa hemen göze çarpıyor.",
+  "06_sheets": "Google E-Tablolar'da: Biçim, Koşullu biçimlendirme, Renk skalası.",
+  "07_mistake": "En sık hata: toplam satırını da seçmek. Yeşili toplamlar kapar.",
   "08_recap": "Kısaca: sayıları seç, renk ölçeğini uygula, toplamı dışarıda bırak.",
-  "09_outro": "Sen hangisini kullanıyorsun, Excel mi, E-Tablolar mı? Yorumlara yaz."
+  "09_outro": "Excel mi, E-Tablolar mı? Yorumlara yaz."
  }
 }

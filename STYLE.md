@@ -29,7 +29,7 @@ Sister account of @cleaneverycorner (same pipeline, different brand).
 - **Standard texts:** outro card "Kaydet, lazım olunca aç!" + "Takip et: @cellbycell1" + "Cevabını yorumlara yaz" (the
   defaults of `outro()`); steps "1. ADIM / 3"; tags ÇÖZÜM, SONUÇ, DİKKAT, İPUCU, HATA; roadmap "Tek formül, 3 adım";
   open-loop teaser "+ EN SIK YAPILAN HATA"; the voice says "sona kadar kal" once in long Reels.
-- Reference implementation of a Turkish Reel: `reels/2026-11-30-color-scale-heatmap/render.py` (short, cold_open).
+- Reference implementation of a Turkish Reel: `reels/2026-11-30-color-scale-heatmap/render.py` (long + calm, cold_open).
   Reels before 2026-11-30 are English and stay as they are.
 
 ## Weekly mix
@@ -43,7 +43,7 @@ which is 20:30–22:30 in Türkiye on weekdays (fine for a Turkish audience) but
 Monday. Moving the times is the owner's call; the Reel's date stays the America/New_York date used by the tasks.
 
 ## Video spec
-- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, **short (15–20 s) or long (35–60 s), both with voiceover**; which one is decided per Reel by `voice.pick_length` (owner's request 2026-11-29; see "Length mix").
+- 1080x1920, 30 fps, H.264 yuv420p (CRF 18, preset veryfast), AAC 192k, **always long (35–60 s) with a calm voiceover** (owner's request 2026-11-30; see "Format: striking hook, calm explanation").
 - Keep text out of the top 250 px and bottom 350 px (Instagram UI).
 - Fonts: Poppins (Bold titles, Medium body); formulas in DejaVu Sans Mono Bold. No emoji drawn in video.
 - Brand colors: navy `#13233F` background with a faint grid, panel navy `#26385A`, amber `#FFB020` accent,
@@ -94,24 +94,18 @@ ad slide: big headline, small table, empty navy. From 2026-11-27 every Reel open
 - Motion from frame 0: punch-in zoom + quick shake on the headline, pop-in pill like "3 PROBLEMS · 1 FIX" or "10 SECONDS".
 - Cover = a hook frame where the headline and the result are fully visible (`thumb_offset` ≈ 2000–2400 ms).
 
-## Length mix: short and long Reels alternate (owner's request, 2026-11-29)
-The owner wants both: sometimes a quick 15–20 s Reel, sometimes a 35–60 s one. Never pick by hand:
-```python
-length = voice.pick_length(f"{DATE}-{SLUG}")      # "short" or "long"; reads/writes content/length_state.json
-SCENES = voice.fit_scenes(SCENES, VO, voice=narrator, max_total=voice.MAX_TOTAL[length])
-```
-- Pattern: long, short, long, short, short, repeat (5 steps; the voice pattern has 6, so every length meets every voice).
-  Idempotent per slug. Commit `content/length_state.json` with the Reel and write the value into the `length` column of
-  `content/posted.csv`.
-- **long** = 35–60 s, the "Long format" structure below.
-- **short** = 15–20 s (hard max 22 s), 4–6 scenes: hook (the `opening` of the day) → the fix in 1–2 steps on the real mini
-  table → result → either/or question + save/follow card. No roadmap, no twist, no recap scene, no story bar. One spoken
-  line per scene, 4–10 words. Same readability minimums and the same "something lands every 1–2 s" rule as the long format.
-  Reference: `tools/voice_demo.py`.
-- If the day's topic honestly needs more than 22 s, keep the assigned length and cut the topic down to one idea; if a long
-  day's topic only fills 30 s, 30–35 s is fine. Do not swap the day's length.
-- The weekly review compares short vs long (views, skip rate, watch time in seconds and as a share of length, saves,
-  comments) and length × voice.
+## Format: striking hook, calm explanation (owner's request, 2026-11-30; replaces the short/long mix)
+Owner, 2026-11-30: "daha ilgi çekici bir giriş ve devamında daha sakince anlatım, video süresi daha uzun olsun, süre kısa
+diye hızlı hızlı anlatmasın". So every Reel is **long (35–60 s)** and has two speeds:
+- **Hook, 0–3 s: fast and striking.** The `opening` of the day with the result already moving in frame 3, one punchy
+  question/promise sticker (max 6 words, e.g. "Hangi ay battı? 1 saniyede gör"), shake on the reveal. The hook line is the
+  only short, quick line.
+- **After the hook: calm.** One idea per scene, short sentences, the voice slower (`voice.RATE` = -4%) with a pause before
+  (`LEAD` 0.3 s) and after (`TAIL` 0.7 s) every line, so nobody feels rushed. Never speed the voice up or cram words to
+  stay under 60 s: drop a scene instead. Animations inside a scene are timed as fractions of the scene length `D`
+  (the voice stretches scenes), so something still lands every 1–2 s.
+- `voice.pick_length()` now always returns "long" (`LENGTH_PATTERN = "L"`); keep calling it and keep logging `length`.
+  Older Reels were mixed short/long (2026-11-29); the weekly review compares the calm long format against them.
 
 ## Long format: 35–60 s, built to be watched past the first 3–5 s (owner's request, 2026-11-29)
 Why: the owner wants longer, calmer Reels that people can follow comfortably, and the account's problem is the drop in the
@@ -167,7 +161,7 @@ Every new Reel has a natural spoken Turkish voice that explains each step over t
   import voice
   VO = {"01_hook": "Bu rakam yığınını ısı haritasına çevir.", "02_fix": "Sayıları seç. Giriş sekmesinde ..."}
   narrator = voice.pick_voice(f"{DATE}-{SLUG}")   # female/male rotation
-  length = voice.pick_length(f"{DATE}-{SLUG}")    # short/long rotation
+  length = voice.pick_length(f"{DATE}-{SLUG}")    # always "long" since 2026-11-30
   voice.request(HERE, VO, narrator)               # lines -> vo/*.mp3 (see above)
   SCENES = voice.fit_scenes(SCENES, VO, voice=narrator, max_total=voice.MAX_TOTAL[length])   # stretches a scene to its line
   starts, total = scene_starts(SCENES)           # make the music AFTER fit_scenes so cuts match
@@ -176,16 +170,16 @@ Every new Reel has a natural spoken Turkish voice that explains each step over t
   render_all(SCENES, work, mp4, audio_wav)       # audio_wav goes in ./work (git-ignored); only the mp4 is committed
   ```
 - **Writing the lines (Turkish):**
-  - One line per scene. Turkish takes longer to say than English: about 2.3 words per second. Short Reel: 4–8 words per
-    line; long Reel: 5–13 words (hook line max 7 words). Conversational "sen" form, like explaining to a coworker:
+  - One line per scene, 1–3 short sentences, about 6–18 words (hook line max 7 words). At the calm rate Turkish runs
+    about 2 words per second, plus the pauses. Conversational "sen" form, like explaining to a coworker:
     "Sayıları seç.", "Sorun hemen göze çarpıyor." The line adds the *why* or the action; it does not read the screen word for word.
   - The hook line starts on frame 0 and says the promise/question of the sticker (hook scene ≤ 2.8 s).
   - Write what is SPOKEN: "eşittir EĞER" not `=EĞER(A2...)`, "Kontrol Shift V" not `Ctrl+Shift+V`, "A iki" not `A2`,
     numbers as words ("yetmiş"). Do not read whole formulas aloud; name the function and what to point it at.
     English function names are read by a Turkish voice: write them the way they should sound only if the audition is
     wrong; prefer the Turkish function name in speech.
-  - Total stays inside the day's length (short 15–20 s, long 35–60 s). If `fit_scenes` raises, shorten the lines, do not
-    speed up the voice (`voice.RATE` stays between +0% and +12%).
+  - Total 35–60 s. If `fit_scenes` raises, drop a scene or shorten a line; never speed up the voice (`voice.RATE` stays
+    between -10% and +0%).
   - Outro line = the same either/or question as the caption + "Yorumlara yaz."
   - Accuracy rules apply to spoken text too. No claims of being a real person or an expert: the voice is synthetic.
 - Audition one line (needs network access to the voice service): `python3 lib/voice.py "Eşittir EĞER yaz." /tmp/line.wav [voice]`.
