@@ -1,0 +1,13 @@
+{
+ "voice": ["tr-TR-EmelNeural", "tr-TR-AhmetNeural",
+           "en-US-AvaMultilingualNeural", "en-US-EmmaMultilingualNeural", "de-DE-SeraphinaMultilingualNeural",
+           "fr-FR-VivienneMultilingualNeural",
+           "en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural", "de-DE-FlorianMultilingualNeural",
+           "fr-FR-RemyMultilingualNeural"],
+ "rate": "+0%",
+ "lines": {
+  "01_hook": "Boş satırlar mı? Tek seferde sil.",
+  "02_road": "Üç adımda boş satırları temizleyelim. Sona kadar kal, bir de hata göstereceğim.",
+  "07_mistake": "En sık hata: bütün tabloyu seçmek. Tek boş hücresi olan satır da gider. Zeynep silindi!"
+ }
+}
