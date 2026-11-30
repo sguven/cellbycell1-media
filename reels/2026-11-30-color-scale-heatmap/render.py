@@ -7,7 +7,7 @@ Google E-Tablolar (support.google.com/drive/answer/78413?hl=tr): Biçim > Koşul
 Every color on screen is computed from the table with scale_color() below.
 
 python3 render.py stills   -> preview frames in ./stills
-python3 render.py [voice]  -> color-scale-heatmap.mp4 + cover.jpg  (voice only to render a sample with the other narrator)
+python3 render.py          -> color-scale-heatmap.mp4 + cover.jpg
 """
 import os, sys, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,14 +71,14 @@ def sc_fix(t, D):
     label_card(base, t, 0.0, "EXCEL", GREEN, "3 tıkla ısı haritası", y=290)
     d = ImageDraw.Draw(base)
     for i, (txt, col) in enumerate([("1  Giriş", NAVY2), ("2  Koşullu Biçimlendirme", NAVY2), ("3  Renk Ölçekleri", AMBER)]):
-        a = ease(seg(t, 0.35 + i * 0.75, 0.6 + i * 0.75))
+        t0 = 0.3 + i * 0.24 * D; a = ease(seg(t, t0, t0 + 0.25))
         if a > 0:
             y = 640 + i * 140 + (1 - a) * 24
             d.rounded_rectangle([110, y - 56, W - 110, y + 56], 30, fill=rgba(col, a))
             d.text((W / 2, y), txt, font=F("Bold", 52), fill=rgba(NAVY if col == AMBER else WHITE, a), anchor="mm")
-    s = small_sheet(base, t, 2.3, 1090, a=ease(seg(t, 0.2, 0.6)))
+    s = small_sheet(base, t, 0.76 * D, 1090, a=ease(seg(t, 0.2, 0.6)))
     if t >= 0.5: s.outline(base, [s.cell_box(1, 1)[0], s.cell_box(1, 1)[1], s.cell_box(3, 3)[2], s.cell_box(3, 3)[3]], AMBER, width=6)
-    return shake(base, t, 2.3, 0.2, 10)
+    return shake(base, t, 0.76 * D, 0.2, 10)
 
 # ---------- 3. the result: what the colors say ----------
 def sc_result(t, D):
@@ -87,12 +87,15 @@ def sc_result(t, D):
     s = Sheet(0, 600, [210, 200, 200, 200], [r[:] for r in DATA], row_h=100)
     s.x = (W - s.width()) // 2
     s.draw(base, font_size=44, fills={rc: scale_color(ROWS[rc[0] - 1][rc[1]]) for rc in CELLS}, text_cols={rc: INKD for rc in CELLS})
-    if t >= 0.5: s.outline(base, s.cell_box(*BEST), GREEN, width=9)
-    if t >= 1.5: s.outline(base, s.cell_box(*WORST), RED, width=9)
-    value_row(base, t, 0.5, 1330, f"En yüksek: {ROWS[BEST[0] - 1][0]}, {HEAD[BEST[1]]} ({HI})", ok=True, size=44)
-    value_row(base, t, 1.5, 1470, f"En düşük: {ROWS[WORST[0] - 1][0]}, {HEAD[WORST[1]]} ({LO})", ok=False, size=44)
-    fr = shake(base, t, 0.5, 0.2, 10)
-    return shake(fr, t, 1.5, 0.2, 10)
+    tb, tw = 0.12 * D, 0.42 * D                      # land with "en yüksek" / "en düşük" in the spoken line
+    if t >= tb: s.outline(base, s.cell_box(*BEST), GREEN, width=9)
+    if t >= tw: s.outline(base, s.cell_box(*WORST), RED, width=9)
+    value_row(base, t, tb, 1330, f"En yüksek: {ROWS[BEST[0] - 1][0]}, {HEAD[BEST[1]]} ({HI})", ok=True, size=44)
+    value_row(base, t, tw, 1470, f"En düşük: {ROWS[WORST[0] - 1][0]}, {HEAD[WORST[1]]} ({LO})", ok=False, size=44)
+    if t >= 0.72 * D:                                # third beat: the whole worst column pulses
+        s.outline(base, s.col_box(WORST[1]), RED, width=6, a=ease(seg(t, 0.72 * D, 0.72 * D + 0.3)))
+    fr = shake(base, t, tb, 0.2, 10)
+    return shake(fr, t, tw, 0.2, 10)
 
 # ---------- 4. Google E-Tablolar ----------
 def sc_sheets(t, D):
@@ -100,12 +103,12 @@ def sc_sheets(t, D):
     label_card(base, t, 0.0, "GOOGLE E-TABLOLAR", BLUE, "Orada da var", y=290)
     d = ImageDraw.Draw(base)
     for i, (txt, col) in enumerate([("1  Biçim", NAVY2), ("2  Koşullu biçimlendirme", NAVY2), ("3  Renk skalası", AMBER)]):
-        a = ease(seg(t, 0.3 + i * 0.7, 0.55 + i * 0.7))
+        t0 = 0.3 + i * 0.22 * D; a = ease(seg(t, t0, t0 + 0.25))
         if a > 0:
             y = 680 + i * 140 + (1 - a) * 24
             d.rounded_rectangle([110, y - 56, W - 110, y + 56], 30, fill=rgba(col, a))
             d.text((W / 2, y), txt, font=F("Bold", 52), fill=rgba(NAVY if col == AMBER else WHITE, a), anchor="mm")
-    info_rows(base, t, 2.3, [("İkisinde de aynı sonuç", True)], y0=1200, step=160, size=42)
+    info_rows(base, t, 0.75 * D, [("İkisinde de aynı sonuç", True)], y0=1200, step=160, size=42)
     return base
 
 QUESTION = "Excel mi, E-Tablolar mı?"
@@ -123,8 +126,8 @@ SCENES = [
 # scene name -> what the voice says (spoken Turkish, not the on-screen text word for word)
 VO = {
     "01_hook":   "Bu rakam yığınını ısı haritasına çevir.",
-    "02_fix":    "Sayıları seç. Giriş sekmesinde Koşullu Biçimlendirme, sonra Renk Ölçekleri.",
-    "03_result": "En yüksek satış yeşil, en düşük kırmızı. Sorun hemen göze çarpıyor.",
+    "02_fix":    "Sayıları seç. Giriş, Koşullu Biçimlendirme, Renk Ölçekleri.",
+    "03_result": "En yüksek yeşil, en düşük kırmızı. Sorun ortada.",
     "04_sheets": "Google E-Tablolar'da Biçim menüsünden Renk skalası'nı seç.",
     "05_outro":  "Excel mi, E-Tablolar mı? Yorumlara yaz.",
 }
@@ -136,7 +139,7 @@ if __name__ == "__main__":
         print(sum(D for *_, D in SCENES))
         sys.exit()
     key = f"{DATE}-{SLUG}"
-    sample = sys.argv[1] if len(sys.argv) > 1 else None        # other narrator -> sample file, state untouched
+    sample = None
     narrator = sample or voice.pick_voice(key)                 # female/male rotation
     length = voice.pick_length(key)                            # short/long rotation
     voice.request(HERE, VO, narrator)                          # lines -> vo/*.mp3 (directly, or via the GitHub workflow)
@@ -146,7 +149,7 @@ if __name__ == "__main__":
     music, audio = os.path.join(work, "music.wav"), os.path.join(work, "audio.wav")
     style, seed = music_styles.pick_style(key)
     music_upbeat.make_track(total, cuts=starts[1:], out_wav=music, style=style, seed=seed,
-                            impacts=[0.0, T_DONE, starts[1] + 2.3, starts[2] + 0.5, starts[2] + 1.5])
+                            impacts=[0.0, T_DONE, starts[1] + 0.76 * SCENES[1][2], starts[2] + 0.12 * SCENES[2][2], starts[2] + 0.42 * SCENES[2][2]])
     vt = voice.track(SCENES, VO, voice=narrator)
     lufs, peak = voice.mix(music, vt, audio)
     for (name, _, D), (a, b) in zip(SCENES, vt[1]): print(f"{name}: scene {D:.1f} s, voice {a:.2f}-{b:.2f}")

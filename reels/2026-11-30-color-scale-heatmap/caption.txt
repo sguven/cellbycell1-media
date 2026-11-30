@@ -1,0 +1,14 @@
+Rakam yığınına bakıp hiçbir şey göremiyor musun? 3 tıkla ısı haritası yap 👇
+
+🟩 Excel: sayıları seç → Giriş → Koşullu Biçimlendirme → Renk Ölçekleri
+🟦 Google E-Tablolar: Biçim → Koşullu biçimlendirme → Renk skalası
+🔥 En yüksek değer yeşil, en düşük kırmızı olur. Sorunlu ay kendini ele verir.
+🔊 Sesi aç: adım adım anlatıyorum.
+
+Excel ve Google E-Tablolar'da çalışır.
+
+Excel mi, E-Tablolar mı? Yorumlara yaz 👇
+
+Kaydet, lazım olunca aç 📌 Her gün bir Excel ve Google E-Tablolar ipucu için @cellbycell1'i takip et.
+
+#cellbycell1 #exceldersleri #excelipuçları #koşullubiçimlendirme #googletablolar

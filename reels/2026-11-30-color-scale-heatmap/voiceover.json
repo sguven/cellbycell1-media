@@ -3,8 +3,8 @@
  "rate": "+6%",
  "lines": {
   "01_hook": "Bu rakam yığınını ısı haritasına çevir.",
-  "02_fix": "Sayıları seç. Giriş sekmesinde Koşullu Biçimlendirme, sonra Renk Ölçekleri.",
-  "03_result": "En yüksek satış yeşil, en düşük kırmızı. Sorun hemen göze çarpıyor.",
+  "02_fix": "Sayıları seç. Giriş, Koşullu Biçimlendirme, Renk Ölçekleri.",
+  "03_result": "En yüksek yeşil, en düşük kırmızı. Sorun ortada.",
   "04_sheets": "Google E-Tablolar'da Biçim menüsünden Renk skalası'nı seç.",
   "05_outro": "Excel mi, E-Tablolar mı? Yorumlara yaz."
  }
