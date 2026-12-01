@@ -1,0 +1,66 @@
+{
+ "slug": "datedif-age",
+ "date": "2026-12-01",
+ "category": "formula",
+ "title": "Doğum tarihinden yaşı hesapla",
+ "summary": "Mehmet 29 mu, 30 mu? Doğum tarihinden tam yaşı tek formülle bul; doğum günü henüz gelmediyse formül bunu da hesaba katar.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=DATEDIF(B2,TODAY(),\"Y\")",
+   "label": "Tam yaş",
+   "note": "B2 doğum tarihi, BUGÜN() bugünün tarihi, \"Y\" tam yıl demek."
+  }
+ ],
+ "steps": [
+  "Yaş sütununa formülü yaz: `=ETARİHLİ(B2;BUGÜN();\"Y\")`.",
+  "Parçaları tanı: doğum tarihi, bugünün tarihi, **\"Y\"** = tam yıl.",
+  "Formülü aşağı çek, herkesin yaşı gelsin."
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Doğum",
+   "Yaş"
+  ],
+  "rows": [
+   [
+    "Ayşe",
+    "15.03.1990",
+    "36"
+   ],
+   [
+    "Mehmet",
+    "02.12.1996",
+    "29"
+   ],
+   [
+    "Elif",
+    "28.07.2005",
+    "21"
+   ],
+   [
+    "Can",
+    "20.11.1984",
+    "42"
+   ]
+  ],
+  "result": "Bugün 01.12.2026 iken Mehmet **29** yaşında, çünkü doğum günü yarın.",
+  "highlight_cols": [
+   2
+  ]
+ },
+ "pitfall": "Gün farkını 365'e bölmek. Artık yıllar yüzünden doğum gününden bir gün önce yaş bir fazla çıkar (örnekte Mehmet 30 olur).",
+ "works_in": "Excel'de ETARİHLİ, Google E-Tablolar'da DATEDIF adıyla; formül aynı.",
+ "tags": [
+  "yaş hesaplama",
+  "datedif",
+  "etarihli",
+  "doğum tarihi",
+  "tarih farkı"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgagxdORxF1/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-12-01-datedif-age/datedif-age.mp4"
+ }
+}
