@@ -1,0 +1,15 @@
+{
+ "voice": "tr-TR-AhmetNeural",
+ "rate": "-4%",
+ "lines": {
+  "01_hook": "On bin satır mı? Beş saniye yeter.",
+  "02_road": "Üç adımda yapıyoruz. Sonda da sık yapılan bir hatayı göstereceğim.",
+  "03_formula": "Önce ilk satıra formülü yaz. Adetle fiyatı çarp. Kalem üç yüz lira çıktı.",
+  "04_handle": "Hücrenin sağ alt köşesinde küçük bir kare var. Ona çift tıkla. Formül tablonun sonuna kadar iner.",
+  "05_ctrld": "İkinci yol da var. Doldurmak istediğin hücreleri seç, Kontrol D'ye bas.",
+  "06_sheets": "Google E-Tablolar'da da Kontrol D çalışır. Mac'te Command D'ye bas.",
+  "07_mistake": "Yan sütunda boş bir hücre varsa çift tık orada durur. Alt satırlar boş kalır. O zaman aşağıya kadar seç, Kontrol D'ye bas.",
+  "08_recap": "Kısacası: hızlı yol çift tık. Boşluk varsa seç ve Kontrol D.",
+  "09_outro": "Sen hangisini kullanıyorsun, çift tık mı, Kontrol D mi? Yorumlara yaz."
+ }
+}
