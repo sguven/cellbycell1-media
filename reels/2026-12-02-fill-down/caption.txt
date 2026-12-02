@@ -1,0 +1,15 @@
+10.000 satıra formül mü? 5 saniye yeter ⏱️
+
+1) İlk satıra formülü yaz: =B2*C2
+2) Hücrenin sağ alt köşesindeki küçük kareye (doldurma tutamacı) çift tıkla, formül tablonun sonuna iner.
+3) Ya da hücreleri seç, Ctrl + D (Aşağı Doldur).
+⚠️ Yan sütunda boş hücre varsa çift tık orada durur. O zaman aşağıya kadar seçip Ctrl + D yap.
+
+🔊 Sesi aç: adım adım anlatıyorum.
+Ctrl + D Excel'de ve Google E-Tablolar'da çalışır (Mac'te E-Tablolar: ⌘ + D).
+
+Çift tık mı, Ctrl + D mi? Yorumlara yaz 👇
+
+Kaydet, lazım olunca aç 📌 Her gün bir Excel ve Google E-Tablolar ipucu için @cellbycell1'i takip et.
+
+#cellbycell1 #exceldersleri #excelipuçları #googletablolar #ofisipuçları

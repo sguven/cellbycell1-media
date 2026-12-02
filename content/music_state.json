@@ -144,6 +144,11 @@
    "slug": "2026-12-01-datedif-age",
    "style": "keysfunk",
    "seed": 333
+  },
+  {
+   "slug": "2026-12-02-fill-down",
+   "style": "kalimbapop",
+   "seed": 245
   }
  ]
 }
