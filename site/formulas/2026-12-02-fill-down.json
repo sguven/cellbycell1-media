@@ -1,0 +1,99 @@
+{
+ "slug": "fill-down",
+ "date": "2026-12-02",
+ "category": "shortcut",
+ "title": "Formülü binlerce satıra anında doldur",
+ "summary": "10.000 satıra formül mü? İlk satıra yaz, köşedeki kareye çift tıkla ya da hücreleri seçip Ctrl + D'ye bas; formül tablonun sonuna kadar iner.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=B2*C2",
+   "label": "Tutar = Adet × Fiyat",
+   "note": "Önce sadece ilk satıra yaz."
+  },
+  {
+   "kind": "text",
+   "text": "Doldurma tutamacına çift tıkla",
+   "variant": "Excel: hücrenin sağ alt köşesindeki küçük kare"
+  },
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + D",
+   "variant": "Aşağı Doldur (Excel ve E-Tablolar)"
+  },
+  {
+   "kind": "shortcut",
+   "text": "⌘ + D",
+   "variant": "Google E-Tablolar, Mac"
+  }
+ ],
+ "steps": [
+  "İlk satıra formülü yaz: `=B2*C2`.",
+  "Hücrenin sağ alt köşesindeki küçük kareye (**doldurma tutamacı**) çift tıkla; formül tablonun sonuna iner.",
+  "Ya da doldurmak istediğin hücreleri seç ve **Ctrl + D**'ye bas."
+ ],
+ "example": {
+  "headers": [
+   "Ürün",
+   "Adet",
+   "Fiyat",
+   "Tutar"
+  ],
+  "rows": [
+   [
+    "Kalem",
+    "25",
+    "12 ₺",
+    "300 ₺"
+   ],
+   [
+    "Defter",
+    "40",
+    "35 ₺",
+    "1.400 ₺"
+   ],
+   [
+    "Silgi",
+    "60",
+    "8 ₺",
+    "480 ₺"
+   ],
+   [
+    "Cetvel",
+    "15",
+    "22 ₺",
+    "330 ₺"
+   ],
+   [
+    "Makas",
+    "10",
+    "45 ₺",
+    "450 ₺"
+   ],
+   [
+    "Boya",
+    "30",
+    "18 ₺",
+    "540 ₺"
+   ]
+  ],
+  "result": "Tek formül, altı satır: Defter **1.400 ₺**, Boya **540 ₺**.",
+  "highlight_cols": [
+   3
+  ]
+ },
+ "pitfall": "Yan sütunda boş hücre varsa çift tıklama orada durur ve alttaki satırlar boş kalır. O zaman aşağıya kadar seç, Ctrl + D'ye bas.",
+ "works_in": "Ctrl + D Excel'de ve Google E-Tablolar'da çalışır (E-Tablolar Mac: ⌘ + D).",
+ "tags": [
+  "fill down",
+  "aşağı doldur",
+  "ctrl d",
+  "doldurma tutamacı",
+  "formülü kopyala",
+  "fill handle"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgdGZyjsJjI/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-12-02-fill-down/fill-down.mp4"
+ }
+}
