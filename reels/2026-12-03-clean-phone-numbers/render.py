@@ -103,17 +103,21 @@ T_CUT = 1.25
 
 def sc_hook(t, D):
     base = screen_bg()
-    rows = [HEAD[:2]] + [[n, (RAW if t < T_CUT else CLEAN)[i]] for i, n in enumerate(NAMES)]
+    rows = [["Ad", "Telefon"]] + [[n, (RAW if t < T_CUT else CLEAN)[i]] for i, n in enumerate(NAMES)]
     s = big_sheet(rows, [5, 10], y=560, row_h=124)
     if t < T_CUT:
         flash = 0.5 + 0.5 * math.sin(t * 14)
         s.draw(base, font_size=54, fills={(r, 1): tuple(int(255 - (255 - c) * flash) for c in RED) for r in range(1, 6)})
     else:
-        s.draw(base, font_size=56, fills={(r, 1): MINT for r in range(1, 6)})
-        b0, b1 = s.cell_box(1, 1), s.cell_box(5, 1)
+        k = min(5, 1 + int((t - T_CUT) / 0.15))            # rows tick green one by one after the reveal
+        s.draw(base, font_size=56, fills={(r, 1): MINT for r in range(1, k + 1)})
+        b0, b1 = s.cell_box(1, 1), s.cell_box(k, 1)
         s.outline(base, [b0[0], b0[1], b1[2], b1[3]], GREEN, width=9)
+        if D > 3.2:
+            a = ease(seg(t, 0.72 * D, 0.72 * D + 0.3))
+            if a > 0: pill(ImageDraw.Draw(base), W / 2, 1450, "Hepsi tek tip: 11 hane", GREEN, size=46, a=a)
     sticker(base, ["Dağınık numaralar?", "Tek formülle düzelt"], 400, t, 0.3, size=66, hot="Dağınık")
-    fr = camera(base, t, 0.0, 1.1, 1.10, 1.0, focus=(0.5, 0.45))
+    fr = camera(base, t, 0.0, max(1.1, D), 1.10, 1.0, focus=(0.5, 0.45))
     return shake_bg(fr, t, T_CUT, 0.25, 12)
 
 # ---------- 2. roadmap + open loop ----------
@@ -219,7 +223,8 @@ def sc_recap(t, D):
 
 QUESTION = "Tire mi, boşluk mu?"
 def sc_outro(t, D):
-    return loop_back(outro(t, question=QUESTION), sc_hook(0.0, D_HOOK), t, D, dur=0.35)
+    fr = camera(outro(t, question=QUESTION), t, 0.0, D, 1.0, 1.05, focus=(0.5, 0.45))   # slow push, no static frames
+    return loop_back(fr, sc_hook(0.0, D_HOOK), t, D, dur=0.35)
 
 SCENES = [
     ("01_hook", sc_hook, D_HOOK),

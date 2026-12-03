@@ -1,0 +1,15 @@
+Dağınık telefon numaraları mı? Tek formülle düzelt 📞
+
+1) Boşlukları sil: =YERİNEKOY(B2;" ";"")
+2) Tireleri de sil: =YERİNEKOY(YERİNEKOY(B2;" ";"");"-";"")
+3) Köşeye çift tıkla ya da Ctrl + D ile aşağı doldur.
+⚠️ Tek YERİNEKOY sadece bir karakteri siler, tireli numaralar aynen kalır. İkisini iç içe yaz.
+
+🔊 Sesi aç: adım adım anlatıyorum.
+Excel ve Google E-Tablolar'da çalışır (E-Tablolar'da adı SUBSTITUTE).
+
+Senin listende hangisi var: tire mi, boşluk mu? Yorumlara yaz 👇
+
+Kaydet, lazım olunca aç 📌 Her gün bir Excel ve Google E-Tablolar ipucu için @cellbycell1'i takip et.
+
+#cellbycell1 #exceldersleri #excelipuçları #excelformülleri #googletablolar

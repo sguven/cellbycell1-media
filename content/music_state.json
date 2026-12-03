@@ -149,6 +149,11 @@
    "slug": "2026-12-02-fill-down",
    "style": "kalimbapop",
    "seed": 245
+  },
+  {
+   "slug": "2026-12-03-clean-phone-numbers",
+   "style": "brightpop",
+   "seed": 994
   }
  ]
 }
