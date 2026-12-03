@@ -1,0 +1,82 @@
+{
+ "slug": "clean-phone-numbers",
+ "date": "2026-12-03",
+ "category": "cleaning",
+ "title": "Dağınık telefon numaralarını tek formülle temizle",
+ "summary": "Kimi boşluklu, kimi tireli numaralar mı var? İç içe iki YERİNEKOY ile hepsini tek tip, 11 haneli hâle getir.",
+ "items": [
+  {
+   "kind": "formula",
+   "en": "=SUBSTITUTE(B2,\" \",\"\")",
+   "label": "1. Boşlukları sil"
+  },
+  {
+   "kind": "formula",
+   "en": "=SUBSTITUTE(SUBSTITUTE(B2,\" \",\"\"),\"-\",\"\")",
+   "label": "2. Boşlukları ve tireleri sil",
+   "note": "Sonuç metin olur, baştaki 0 kaybolmaz."
+  },
+  {
+   "kind": "shortcut",
+   "text": "Ctrl + D",
+   "variant": "Formülü aşağı doldur (ya da köşeye çift tıkla)"
+  }
+ ],
+ "steps": [
+  "Boş bir sütuna `YERİNEKOY` ile boşlukları sil.",
+  "Formülü ikinci bir `YERİNEKOY` içine al, bu kez tireyi sil.",
+  "Doldurma tutamacına çift tıkla ya da hücreleri seçip **Ctrl + D** yap."
+ ],
+ "example": {
+  "headers": [
+   "Ad",
+   "Telefon",
+   "Temiz"
+  ],
+  "rows": [
+   [
+    "Ayşe",
+    "0532 111 22 33",
+    "05321112233"
+   ],
+   [
+    "Mehmet",
+    "0532-444-55-66",
+    "05324445566"
+   ],
+   [
+    "Zeynep",
+    "0 532 777 88 99",
+    "05327778899"
+   ],
+   [
+    "Can",
+    "0532 222-33-44",
+    "05322223344"
+   ],
+   [
+    "Elif",
+    "0532 999 88 77",
+    "05329998877"
+   ]
+  ],
+  "result": "Beş numaranın hepsi 11 hane: **05324445566** gibi.",
+  "highlight_cols": [
+   2
+  ]
+ },
+ "pitfall": "Tek YERİNEKOY yalnızca bir karakteri siler. Sadece boşluğu silersen tireli numaralar (örnekte Mehmet ve Can) aynen kalır.",
+ "works_in": "Excel ve Google E-Tablolar (E-Tablolar'da adı SUBSTITUTE).",
+ "tags": [
+  "substitute",
+  "telefon",
+  "numara temizleme",
+  "boşluk sil",
+  "tire sil",
+  "yerinekoy"
+ ],
+ "reel": {
+  "permalink": "https://www.instagram.com/reel/DgfrQmagHab/",
+  "video": "https://raw.githubusercontent.com/sguven/cellbycell1-media/main/reels/2026-12-03-clean-phone-numbers/clean-phone-numbers.mp4"
+ }
+}

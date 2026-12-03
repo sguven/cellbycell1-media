@@ -123,5 +123,9 @@
  "DATEDIF": {
   "tr": "ETARİHLİ",
   "verified": "2026-12-01"
+ },
+ "SUBSTITUTE": {
+  "tr": "YERİNEKOY",
+  "verified": "2026-12-03"
  }
 }
