@@ -26,3 +26,31 @@ date,day,category,slug,topic,notes,opening
 2026-11-30,Mon,visual,color-scale-heatmap,Tabloyu ısı haritasına çevir,Excel: Giriş > Koşullu Biçimlendirme > Renk Ölçekleri; E-Tablolar: Biçim > Koşullu biçimlendirme > Renk skalası,cold_open
 2026-12-01,Tue,formula,datedif-age,Tarihten yaş ya da kıdem hesapla,"Excel TR: =ETARİHLİ(A2;BUGÜN();""Y""); E-Tablolar: =DATEDIF(A2;TODAY();""Y""); verify the Turkish names on support.microsoft.com/tr-tr before rendering",quiz_open
 2026-12-02,Wed,shortcut,fill-down,Formülü 10.000 satıra anında doldur,Doldurma tutamacına çift tıkla; Ctrl+D seçimi aşağı doldurur; ikisinde de,chat_open
+2026-12-03,Thu,cleaning,clean-phone-numbers,Dağınık telefon numaralarını tek formülle temizle,"Excel TR: =YERİNEKOY(YERİNEKOY(A2;"" "";"""");""-"";""""); E-Tablolar: =SUBSTITUTE(...); verify YERİNEKOY on support.microsoft.com/tr-tr",cold_open
+2026-12-04,Fri,visual,highlight-duplicates,Tekrar eden kayıtları renklendir,Giriş > Koşullu Biçimlendirme > Hücre Kurallarını Vurgula > Yinelenen Değerler; E-Tablolar: custom formula with COUNTIF; verify menu names,quiz_open
+2026-12-05,Sat,formula,vlookup-exact-match,DÜŞEYARA neden yanlış sonuç veriyor?,"Last argument YANLIŞ/0 = exact match; default approximate gives wrong rows on unsorted data",chat_open
+2026-12-06,Sun,shortcut,autosum-alt-equals,Alt + = ile anında toplam,"Alt+= inserts TOPLA/SUM (Excel Windows; Mac Cmd+Shift+T); Sheets has no exact equivalent, verify",cold_open
+2026-12-07,Mon,cleaning,flash-fill,Hızlı Doldurma ile veriyi formülsüz ayıkla,"Ctrl+E Hızlı Doldurma (Excel 2013+); E-Tablolar: Smart Fill suggestions; verify Turkish names",quiz_open
+2026-12-08,Tue,formula,round-prices,Kuruşları doğru yuvarla,"=YUVARLA(A2;2) vs cell format only hides digits; E-Tablolar ROUND",chat_open
+2026-12-09,Wed,shortcut,ctrl-t-table,Ctrl + T ile listeyi akıllı tabloya çevir,"Excel: Ctrl+T Tablo Oluştur; E-Tablolar: Biçim > Tabloya dönüştür (Ctrl+Alt+T); verify",cold_open
+2026-12-10,Thu,visual,data-bars,Hücre içi çubuklarla sayıları göster,Koşullu Biçimlendirme > Veri Çubukları; E-Tablolar: SPARKLINE bar alternative; verify,quiz_open
+2026-12-11,Fri,cleaning,numbers-stored-as-text,Toplam neden yanlış? Metin olarak saklanan sayılar,"Green triangle > Sayıya Dönüştür; =SAYIYAÇEVİR(A2) / VALUE (name checked 2026-12-03); verify Turkish UI text",chat_open
+2026-12-12,Sat,formula,left-right-codes,Koddan parça çek: SOLDAN ve SAĞDAN,"=SOLDAN(A2;3), =SAĞDAN(A2;4); E-Tablolar LEFT/RIGHT; verify names",cold_open
+2026-12-13,Sun,shortcut,filter-shortcut,Ctrl + Shift + L ile filtreyi aç kapat,"Excel Windows Ctrl+Shift+L; Mac Cmd+Shift+F; E-Tablolar: Veri > Filtre oluştur; verify",quiz_open
+2026-12-14,Mon,visual,overdue-dates-red,Geciken tarihleri otomatik kırmızı yap,"Conditional formatting rule =A2<BUGÜN(); E-Tablolar TODAY()",chat_open
+2026-12-15,Tue,cleaning,remove-line-breaks,Hücre içindeki satır sonlarını temizle,"=TEMİZ(A2) or YERİNEKOY with DAMGA(10); verify names",cold_open
+2026-12-16,Wed,formula,index-match,İNDİS + KAÇINCI ile sola doğru ara,"=İNDİS(A:A;KAÇINCI(E2;C:C;0)); verify names",quiz_open
+2026-12-17,Thu,shortcut,ctrl-1-format-cells,Ctrl + 1 ile Hücreleri Biçimlendir,"Excel only; Mac Cmd+1; verify dialog name",chat_open
+2026-12-18,Fri,cleaning,text-dates-fix,Metin olarak gelen tarihleri gerçek tarihe çevir,"=TARİHSAYISI(A2) / DATEVALUE or Metni Sütunlara Dönüştür; verify",cold_open
+2026-12-19,Sat,formula,maxifs-top,Bölgeye göre en yüksek satışı bul,"=ÇOKEĞERMAK (MAXIFS, Excel 2019+); verify name",quiz_open
+2026-12-20,Sun,visual,rept-progress-bar,Formülle ilerleme çubuğu çiz,"=YİNELE(""|"";B2*20) / REPT; verify name",chat_open
+2026-12-21,Mon,formula,month-end-eomonth,Ayın son gününü bul,"=SERİAY(A2;0) / EOMONTH; verify name",cold_open
+2026-12-22,Tue,cleaning,find-replace-wildcard,Bul ve Değiştir'de joker karakter,"Ctrl+H with * and ?; E-Tablolar regex option; verify",quiz_open
+2026-12-23,Wed,shortcut,f2-edit-cell,F2 ile hücreyi fare olmadan düzenle,"Windows F2; Mac Ctrl+U; E-Tablolar F2/Enter; verify",chat_open
+2026-12-24,Thu,visual,icon-sets,Simge kümeleriyle yükseliş ve düşüşü göster,Koşullu Biçimlendirme > Simge Kümeleri (Excel only); verify,cold_open
+2026-12-25,Fri,cleaning,compare-two-lists,İki listede eksik olanı bul,"=EĞERSAY / COUNTIF = 0 or conditional format; verify",quiz_open
+2026-12-26,Sat,formula,rank-scores,Puanları sırala: RANK.EŞİT,"=RANK.EŞİT(B2;$B$2:$B$9) / RANK; verify name",chat_open
+2026-12-27,Sun,shortcut,select-visible-cells,Gizli satırları kopyalama: yalnızca görünen hücreler,"Alt+; (Windows); Mac Cmd+Shift+Z; verify",cold_open
+2026-12-28,Mon,cleaning,text-to-columns,Virgülle ayrılmış veriyi sütunlara böl,"Veri > Metni Sütunlara Dönüştür; E-Tablolar: Veri > Metni sütunlara böl; verify",quiz_open
+2026-12-29,Tue,formula,workday-deadline,Hafta sonunu atlayarak teslim tarihi hesapla,"=İŞGÜNÜ(A2;10) / WORKDAY; verify name",chat_open
+2026-12-30,Wed,shortcut,percent-format,Ctrl + Shift + % ile anında yüzde biçimi,"Excel Windows; E-Tablolar Ctrl+Shift+5; verify",cold_open

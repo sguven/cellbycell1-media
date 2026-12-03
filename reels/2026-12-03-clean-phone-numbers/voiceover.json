@@ -1,0 +1,15 @@
+{
+ "voice": "tr-TR-AhmetNeural",
+ "rate": "-4%",
+ "lines": {
+  "01_hook": "Numaralar dağınık mı? Tek formül yeter.",
+  "02_road": "Üç adımda temizliyoruz. Sonda da sık yapılan bir hatayı göstereceğim.",
+  "03_space": "Önce boşlukları sil. YERİNEKOY yaz, boşluğun yerine hiçbir şey koy.",
+  "04_dash": "Tireler hâlâ duruyor. Formülü ikinci bir YERİNEKOY'un içine al. Bu kez tireyi sil.",
+  "05_fill": "Şimdi köşeye çift tıkla. Bütün numaralar aynı biçime girdi.",
+  "06_sheets": "E-Tablolar'da formül aynı. Sadece adı İngilizce yazılıyor.",
+  "07_mistake": "Çoğu kişi tek YERİNEKOY yazıp bırakıyor. O zaman tireli numaralar aynen kalıyor.",
+  "08_recap": "Kısacası önce boşluğu, sonra tireyi sil. İki YERİNEKOY iç içe.",
+  "09_outro": "Senin listende hangisi var, tire mi boşluk mu? Yorumlara yaz."
+ }
+}
